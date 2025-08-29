@@ -292,8 +292,34 @@ article.active {
   z-index: -1;
 }
 
+.fa-bullet-list {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 10px;
+}
 
+.fa-bullet-list li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
 
+.fa-bullet-list li:last-child {
+  margin-bottom: 0;
+}
+
+.fa-bullet-list .fa-bullet {
+  font-size: 0.95em;
+  margin-right: 10px;
+  margin-top: 7px;
+}
+
+.fa-green { color: #4caf50; }
+.fa-orange { color: #ff9800; }
+.fa-blue { color: #2196f3; }
+.fa-purple { color: #9c27b0; }
+.fa-dotnet {color: #512bd4;}
+.fa-flutter {color: #02569b;}
 
 
 /*-----------------------------------*\
@@ -829,6 +855,15 @@ main {
   line-height: 1.6;
 }
 
+.timeline-text {
+  max-width: 700px;
+}
+
+.timeline-bullets {
+  font-size: 0.95em;
+  margin-top: 10px;
+  color: var(--light-gray);
+}
 
 /**
  * skills 
@@ -1726,7 +1761,6 @@ textarea.form-input::-webkit-resizer { display: none; }
   /* service */
 
   .service-list {
-    grid-template-columns: 1fr 1fr;
     gap: 20px 25px;
   }
 
@@ -1870,13 +1904,4 @@ textarea.form-input::-webkit-resizer { display: none; }
   }
 
   .social-list { justify-content: center; }
-
-
-
-  /**
-	 * RESUME
-	 */
-
-  .timeline-text { max-width: 700px; }
-
 }

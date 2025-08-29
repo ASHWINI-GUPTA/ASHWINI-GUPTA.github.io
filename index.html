@@ -20,6 +20,12 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Font Awesome CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
   </head>
 
   <body>
@@ -43,8 +49,7 @@
 
           <button class="info_more-btn" data-sidebar-btn>
             <span>Show Contacts</span>
-
-            <ion-icon name="chevron-down"></ion-icon>
+            <i class="fa-solid fa-chevron-down"></i>
           </button>
         </div>
 
@@ -54,7 +59,7 @@
           <ul class="contacts-list">
             <li class="contact-item">
               <div class="icon-box">
-                <ion-icon name="mail-outline"></ion-icon>
+                <i class="fa-regular fa-envelope"></i>
               </div>
 
               <div class="contact-info">
@@ -68,13 +73,13 @@
 
             <li class="contact-item">
               <div class="icon-box">
-                <ion-icon name="location-outline"></ion-icon>
+                <i class="fa-solid fa-location-dot"></i>
               </div>
 
               <div class="contact-info">
                 <p class="contact-title">Location</p>
 
-                <address>Pune, Maharashtra, IN</address>
+                <address lang="en">Bhopal, Madhya Pradesh, IN</address>
               </div>
             </li>
           </ul>
@@ -83,21 +88,24 @@
 
           <ul class="social-list">
             <li class="social-item">
-              <a href="https://twitter.com/fnlsg" class="social-link">
-                <ion-icon name="logo-twitter"></ion-icon>
+              <a href="https://twitter.com/fnlsg" class="social-link" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-x-twitter"></i>
               </a>
             </li>
             <li class="social-item">
               <a
                 href="https://www.linkedin.com/in/ashwinigupta4455/"
                 class="social-link"
+                aria-label="LinkedIn"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <ion-icon name="logo-linkedin"></ion-icon>
+                <i class="fa-brands fa-linkedin"></i>
               </a>
             </li>
             <li class="social-item">
-              <a href="https://github.com/ASHWINI-GUPTA" class="social-link">
-                <ion-icon name="logo-github"></ion-icon>
+              <a href="https://github.com/ASHWINI-GUPTA" class="social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i>
               </a>
             </li>
           </ul>
@@ -134,7 +142,15 @@
             <p>
               I speak fluent .NET-ese – I'm basically a developer in the cosmic
               coding universe, where my preferred language is C# and my favorite
-              constellation is Visual Studio and VS Code!
+              constellation is Visual Studio, VS Code and Rider!
+            </p>
+
+            <p>
+              I lead a team of .NET and Flutter developers, building scalable backends and seamless, 
+              pixel-perfect UIs. With .NET, we deliver secure, high-performance APIs and enterprise solutions; 
+              with Flutter, we craft cross-platform apps that bring ideas to life. We believe in clean architecture, 
+              test-driven development, and turning complex challenges into elegant, 
+              maintainable code. Bugs don’t intimidate us — they become opportunities to learn, laugh, and level up.
             </p>
 
             <h3 class="h4">🧘 Mantra</h3>
@@ -157,40 +173,54 @@
             <ul class="service-list">
               <li class="service-item">
                 <div class="service-icon-box">
-                  <img
-                    src="./assets/images/icon-design.svg
-                "
-                    alt="design icon"
-                    width="40"
-                  />
+                  <i class="fa-solid fa-server fa-2x fa-dotnet"></i>
                 </div>
 
                 <div class="service-content-box">
                   <h4 class="h4 service-item-title">.NET</h4>
-
-                  <p class="service-item-text">
-                    Crafting digital masterpieces in the .NET realm.
-                  </p>
+                  <ul class="service-item-text fa-bullet-list">
+                    <li>
+                      Crafting digital masterpieces in the .NET realm
+                    </li>
+                    <li>
+                      <i class="fa-solid fa-lock fa-bullet fa-green"></i>
+                      <span>Designed a <strong>OAuth 2.0</strong> and <strong>OpenID Connect</strong>-based authentication and authorization system for Birdigo, 
+                        enabling seamless SSO, JWT-based access control, and smooth integration with external identity providers.</span>
+                    </li>
+                    <li>
+                      <i class="fa-solid fa-bolt fa-bullet fa-orange"></i>
+                      <span>Designed a <strong>highly available, low-latency webhook system</strong> (because we don’t leave events behind)</span>
+                    </li>
+                    <li>
+                      <i class="fa-solid fa-cloud fa-bullet fa-blue"></i>
+                      <span>Engineered the <strong>Birdigo Form Embed</strong>, a globally distributed lead collection form powered by a CDN for lightning-fast performance</span>
+                    </li>
+                    <li>
+                      <i class="fa-solid fa-comments fa-bullet fa-purple"></i>
+                      <span>Brought conversations to life with <strong>RTM (Real-Time Messaging)</strong> across Birdigo’s app and web portal</span>
+                    </li>
+                    <li>
+                      Every project reflects my passion for scalable, high-performance architectures, and I'm always looking for ways to improvise it!
+                    </li>
+                  </ul>
                 </div>
               </li>
 
               <li class="service-item">
                 <div class="service-icon-box">
-                  <img
-                    src="./assets/images/icon-app.svg"
-                    alt="mobile app icon"
-                    width="40"
-                  />
+                  <i class="fa-brands fa-flutter fa-2x"></i>
                 </div>
 
                 <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Mobile apps</h4>
+                  <h4 class="h4 service-item-title">Flutter</h4>
 
-                  <p class="service-item-text">
-                    I'm the proud captain of the Flutterati! Leading a team of
-                    Flutter Developers, where widgets are our weapons, and bugs
-                    tremble at the sound of our laughter. We turn pixels into
-                    perfection and errors into inside jokes.
+                  <p class="service-item-text fa-bullet-list">
+                    As the lead of a talented team of Flutter developers, 
+                    I guide the creation of mobile applications. 
+                  </p>
+                  <p class="service-item-text fa-bullet-list">
+                    Our expertise in Flutter allows us to turn complex ideas into user-friendly interfaces. 
+                    We approach challenges with a sense of humor, turning obstacles into opportunities for innovation.
                   </p>
                 </div>
               </li>
@@ -205,11 +235,11 @@
             <h2 class="h2 article-title">Resume</h2>
           </header>
 
-          <!-- Experiance -->
+          <!-- Experience -->
           <section class="timeline">
             <div class="title-wrapper">
               <div class="icon-box">
-                <ion-icon name="laptop-outline"></ion-icon>
+                <i class="fa-solid fa-laptop"></i>
               </div>
 
               <h3 class="h3">Experience</h3>
@@ -217,16 +247,33 @@
 
             <ol class="timeline-list">
               <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">Senior Product Engineer</h4>
+                <h4 class="h4 timeline-item-title">Senior Product Engineer & Team Lead</h4>
                 <span>DeltaX</span>
                 <span>2022 — Present</span>
 
-                <p class="timeline-text">
-                  I'm the proud captain of the Flutterati! Leading a team of
-                  Flutter Developers, where widgets are our weapons, and bugs
-                  tremble at the sound of our laughter. We turn pixels into
-                  perfection and errors into inside jokes.
+                <p class="timeline-bullets">
+                  Leading a team of .NET and Flutter developers to design and deliver scalable, 
+                  high-performance applications for Birdigo. Key contributions include -
                 </p>
+
+                <ul class="timeline-bullets fa-bullet-list">
+                  <li>
+                    <i class="fa-solid fa-circle fa-bullet fa-green"></i>
+                    <span>Designed a secure <strong>OAuth 2.0</strong> and <strong>OpenID Connect</strong>-based authentication and authorization app, enabling seamless SSO and token-based access control.</span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle fa-bullet fa-orange"></i>
+                    <span>Engineered a <strong>highly available webhook system</strong> to ensure no events are left behind.</span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle fa-bullet fa-blue"></i>
+                    <span>Developed the <strong>Birdigo Form Embed</strong>, a globally distributed lead collection form powered by CDN for lightning-fast performance.</span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle fa-bullet fa-purple"></i>
+                    <span>Implemented <strong>Real-Time Messaging (RTM)</strong> across Birdigo’s app and web portal, enhancing user engagement and communication.</span>
+                  </li>
+                </ul>
               </li>
 
               <li class="timeline-item">
@@ -234,9 +281,24 @@
                 <span>DeltaX</span>
                 <span>2018 🎓 — 2022</span>
 
-                <!-- <p class="timeline-text">
-                  TODO
-                </p> -->
+                <ul class="timeline-bullets fa-bullet-list">
+                  <li>
+                    <i class="fa-solid fa-circle fa-bullet fa-green"></i>
+                    <span>Developed and enhanced the DX Reporting Platform, integrated third-party channels, and contributed to Birdigo’s core features.</span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle fa-bullet fa-orange"></i>
+                    <span>Built and mentored a team to deliver Birdigo REST APIs, web portal, and cross-platform mobile app for clients including Nokia, HP India, Vivo, and L'Oréal.</span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle fa-bullet fa-blue"></i>
+                    <span>Engineered .NET Core services for seamless data sync with platforms like Facebook, Google Ads, DV360, and Bing.</span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle fa-bullet fa-purple"></i>
+                    <span>Collaborated with stakeholders to define requirements and translate business needs into robust technical solutions.</span>
+                  </li>
+                </ul>
               </li>
             </ol>
           </section>
@@ -245,7 +307,7 @@
           <section class="timeline">
             <div class="title-wrapper">
               <div class="icon-box">
-                <ion-icon name="book-outline"></ion-icon>
+                <i class="fa-solid fa-book"></i>
               </div>
 
               <h3 class="h3">Education</h3>
@@ -256,7 +318,7 @@
                 <h4 class="h4 timeline-item-title">BML Munjal University</h4>
                 <span>2014 — 2018 🎓</span>
 
-                <p class="timeline-text">
+                <p class="timeline-text timeline-bullets">
                   I completed the epic quest known as 'Graduation,' a four-year
                   marathon.
                 </p>
@@ -266,7 +328,7 @@
                 <h4 class="h4 timeline-item-title">Red Rose School</h4>
                 <span>👶 — 2014</span>
 
-                <p class="timeline-text">
+                <p class="timeline-text timeline-bullets">
                   The rollercoaster ride of knowledge.
                 </p>
               </li>
@@ -283,65 +345,167 @@
 
           <section class="blog-posts">
             <ul class="blog-posts-list">
-              <!-- <li class="blog-post-item">
-                <a href="#">
-                  <figure class="blog-banner-box">
-                    <img
-                      src="./assets/images/blog-1.jpg"
-                      alt="Design conferences in 2022"
-                      loading="lazy"
-                    />
-                  </figure>
-
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">Design</p>
-
-                      <span class="dot"></span>
-
-                      <time datetime="2022-02-23">Fab 23, 2022</time>
-                    </div>
-
-                    <h3 class="h3 blog-item-title">
-                      Design conferences in 2022
-                    </h3>
-
-                    <p class="blog-text">
-                      Veritatis et quasi architecto beatae vitae dicta sunt,
-                      explicabo.
-                    </p>
+            <!-- DeltaX Articles -->
+            <li class="blog-post-item">
+              <a href="https://engineering.deltax.com/articles/2024-11/HybridCache" target="_blank" rel="noopener noreferrer">
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <p class="blog-category">programming</p>
+                    <span class="dot"></span>
+                    <time datetime="2024-11-07">Nov 7, 2024</time>
                   </div>
-                </a>
-              </li> -->
+                  <h3 class="h3 blog-item-title">
+                    Boosting LeadX API Performance with Hybrid Caching – Up-to 17% Latency Reduction
+                  </h3>
+                  <p class="blog-text">
+                    Implemented hybrid caching combining in-memory and Redis layers to reduce LeadX API response times by around 17%, balancing speed, resilience, and reduced database load.
+                  </p>
+                </div>
+              </a>
+            </li>
 
-              <p class="service-item-text">
-                Thanks for the journey so far. Stay tuned for the next
-                adventure!
-              </p>
+            <li class="blog-post-item">
+              <a href="https://engineering.deltax.com/articles/2023-03/httpclientfactory" target="_blank" rel="noopener noreferrer">
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <p class="blog-category">programming</p>
+                    <span class="dot"></span>
+                    <time datetime="2023-03-27">Mar 27, 2023</time>
+                  </div>
+                  <h3 class="h3 blog-item-title">
+                    Introduction to HttpClientFactory
+                  </h3>
+                  <p class="blog-text">
+                    Explored how `HttpClientFactory` in .NET Core improves HTTP communication by managing HttpClient lifecycles, avoiding socket exhaustion, enabling custom configurations, and supporting typed clients.
+                  </p>
+                </div>
+              </a>
+            </li>
 
-              <p class="service-item-text">
-                This site stands tall on the shoulders of a remarkable GitHub
-                repository -
-                <a
-                  href="https://github.com/codewithsadee/vcard-personal-portfolio"
-                  >https://github.com/codewithsadee/vcard-personal-portfolio</a
-                >
-              </p>
-            </ul>
+            <li class="blog-post-item">
+              <a href="https://engineering.deltax.com/articles/2022-09/system-commandline" target="_blank" rel="noopener noreferrer">
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <p class="blog-category">programming</p>
+                    <span class="dot"></span>
+                    <time datetime="2022-09-08">Sep 8, 2022</time>
+                  </div>
+                  <h3 class="h3 blog-item-title">
+                    Provide System.CommandLine Makeover to Your CLI
+                  </h3>
+                  <p class="blog-text">
+                    Modernized console apps using Microsoft’s `System.CommandLine` library to handle input parsing, help text generation, and POSIX/Windows conventions—streamlining CLI development.
+                  </p>
+                </div>
+              </a>
+            </li>
+
+            <!-- Legacy Posts -->
+            <li class="blog-post-item">
+              <a href="https://engineering.deltax.com/articles/2019-07/state-of-wsl-and-docker" target="_blank" rel="noopener noreferrer">
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <p class="blog-category">technology</p>
+                    <span class="dot"></span>
+                    <time datetime="2019-07-17">Jul 17, 2019</time>
+                  </div>
+                  <h3 class="h3 blog-item-title">
+                    State of WSL and Docker in 2019
+                  </h3>
+                  <p class="blog-text">
+                    Evaluated the evolving synergy between WSL and Docker—highlighting integration improvements, workflow enhancements, and developer experience in mid-2019.
+                  </p>
+                </div>
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="https://engineering.deltax.com/articles/2018-09/api-versioning-with-dotnet-core" target="_blank" rel="noopener noreferrer">
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <p class="blog-category">programming</p>
+                    <span class="dot"></span>
+                    <time datetime="2018-09-22">Sep 22, 2018</time>
+                  </div>
+                  <h3 class="h3 blog-item-title">
+                    API Versioning with ASP.NET Core
+                  </h3>
+                  <p class="blog-text">
+                    Offered best practices for versioning APIs in ASP.NET Core to maintain backward compatibility and smooth evolution of endpoints.
+                  </p>
+                </div>
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="https://medium.com/beginners-guide-to-mobile-web-development/introduction-to-pwa-in-asp-net-core-application-da96c7cc4918" target="_blank" rel="noopener noreferrer">
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <p class="blog-category">programming</p>
+                    <span class="dot"></span>
+                    <time datetime="2018-05">May 2018</time>
+                  </div>
+                  <h3 class="h3 blog-item-title">
+                    Introduction to PWA in ASP.NET Core Application
+                  </h3>
+                  <p class="blog-text">
+                    Guided on transforming ASP.NET Core applications into Progressive Web Apps (PWAs) with support for offline usage, push notifications, and improved mobile experience.
+                  </p>
+                </div>
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="https://medium.com/@ashwinigupta/how-to-migrate-from-bootstrap-3-template-to-4-in-asp-net-core-application-7da01a1acf99" target="_blank" rel="noopener noreferrer">
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <p class="blog-category">programming</p>
+                    <span class="dot"></span>
+                    <time datetime="2018-03">Mar 2018</time>
+                  </div>
+                  <h3 class="h3 blog-item-title">
+                    ASP.NET Core and Bootstrap 4
+                  </h3>
+                  <p class="blog-text">
+                    Walked through migrating an ASP.NET Core app from Bootstrap 3 to 4, covering changes in layout, grid system, and updated utility classes.
+                  </p>
+                </div>
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="https://www.linkedin.com/pulse/new-era-3d-printing-ashwini-gupta/" target="_blank" rel="noopener noreferrer">
+                <div class="blog-content">
+                  <div class="blog-meta">
+                    <p class="blog-category">technology</p>
+                    <span class="dot"></span>
+                    <time datetime="2016-03">Mar 2016</time>
+                  </div>
+                  <h3 class="h3 blog-item-title">
+                    New Era Of 3D Printing!
+                  </h3>
+                  <p class="blog-text">
+                    Explored the transformative impact of 3D printing technology—its applications, innovation potential, and its future in manufacturing and design.
+                  </p>
+                </div>
+              </a>
+            </li>
+
+          </ul>
           </section>
         </article>
       </div>
     </main>
 
     <script src="./assets/js/script.js"></script>
+  </body>
+</html>
+          </ul>
+          </section>
+        </article>
+      </div>
+    </main>
 
-    <script
-      type="module"
-      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
-    ></script>
-    <script
-      nomodule
-      src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
-    ></script>
+    <script src="./assets/js/script.js"></script>
   </body>
 </html>
