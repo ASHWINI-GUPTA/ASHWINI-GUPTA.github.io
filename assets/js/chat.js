@@ -495,13 +495,14 @@ function panelFocus(chatId, nodeId) {
   if (chat === current && app.classList.contains("panel-open") && tab === "readme" && readmeView === "code") highlightCode(chat);
 }
 
-const TAB_COLORS = ["blue", "teal", "amber", "violet", "rose", "green"]; // see --c-* in chat.css
+const ICON_COLORS = ["blue", "teal", "amber", "violet", "rose", "green", "sky", "orange"]; // see --c-* in chat.css
+const iconColor = (n) => `var(--c-${ICON_COLORS[n % ICON_COLORS.length]})`;
 
 function renderPanel() {
   panelTabsEl.innerHTML = "";
   panelTabs.forEach((t, n) => {
     const b = document.createElement("button");
-    b.style.setProperty("--tc", `var(--c-${TAB_COLORS[n % TAB_COLORS.length]})`);
+    b.style.setProperty("--tc", iconColor(n));
     b.type = "button"; b.className = "tab" + (t.id === tab ? " on" : ""); b.setAttribute("role", "tab");
     b.setAttribute("aria-selected", t.id === tab);
     b.innerHTML = `<i class="${t.icon}"></i><span>${esc(t.title)}</span>`;
@@ -749,9 +750,10 @@ let histIdx = 0;
 
 function renderSidebar() {
   chatListEl.innerHTML = "";
-  chats.forEach((c) => {
+  chats.forEach((c, n) => {
     const b = document.createElement("button");
     b.type = "button";
+    b.style.setProperty("--tc", iconColor(n));
     b.className = "chat-item" + (current && c.id === current.id ? " active" : "") + (visited.has(c.id) ? " visited" : "");
     b.innerHTML = `<i class="${c.icon}"></i><span>${esc(c.title)}</span><span class="badge"></span>`;
     b.onclick = () => { location.hash = c.id; app.classList.remove("open"); };

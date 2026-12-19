@@ -18,7 +18,7 @@
   --canvas: #e3e8f2;
   --sb-thumb: rgba(102, 112, 133, .32); --sb-thumb-hover: rgba(102, 112, 133, .55);
   /* icon colours: panel tabs and social brands */
-  --c-blue: #2563eb; --c-teal: #0d9488; --c-amber: #d97706; --c-violet: #7c3aed; --c-rose: #e11d48; --c-green: #16a34a;
+  --c-blue: #2563eb; --c-teal: #0d9488; --c-amber: #d97706; --c-violet: #7c3aed; --c-rose: #e11d48; --c-green: #16a34a; --c-sky: #0284c7; --c-orange: #ea580c;
   --sc-gh: #24292f; --sc-in: #0a66c2; --sc-x: #0f1419; --sc-mail: #ea4335;
   --r: 18px;
 }
@@ -37,7 +37,7 @@
   --code-bg: #12141a;
   --canvas: #0d0f13;
   --sb-thumb: rgba(154, 163, 181, .28); --sb-thumb-hover: rgba(154, 163, 181, .5);
-  --c-blue: #5b9dff; --c-teal: #2dd4bf; --c-amber: #fbbf24; --c-violet: #a78bfa; --c-rose: #fb7185; --c-green: #4ade80;
+  --c-blue: #5b9dff; --c-teal: #2dd4bf; --c-amber: #fbbf24; --c-violet: #a78bfa; --c-rose: #fb7185; --c-green: #4ade80; --c-sky: #38bdf8; --c-orange: #fb923c;
   --sc-gh: #e6edf3; --sc-in: #58a6ff; --sc-x: #e7e9ea; --sc-mail: #ff7b6f;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
 }
@@ -103,10 +103,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   width: 100%; text-align: left; padding: 9px 12px; border-radius: 12px;
   font-size: 14px; color: var(--text); transition: background .12s;
 }
-.chat-item i { width: 16px; text-align: center; color: var(--muted); font-size: 13px; }
+.chat-item i { width: 16px; text-align: center; color: var(--tc, var(--muted)); font-size: 13px; }
 .chat-item:hover { background: var(--panel-2); }
 .chat-item.active { background: var(--panel-2); font-weight: 500; }
-.chat-item.active i { color: var(--accent); }
 .chat-item .badge { margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0; }
 .chat-item.visited .badge { opacity: .5; }
 
