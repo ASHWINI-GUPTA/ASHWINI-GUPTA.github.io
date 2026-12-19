@@ -658,7 +658,7 @@ async function command(text) {
     }
     case "tokens": {
       const t = chatTokens(current), all = chats.reduce((s, c) => { const x = chatTokens(c); return s + x.inp + x.out; }, 0);
-      return say(text, `**Token usage** (estimated, about 4 characters per token)\n\n- This chat: **${(t.inp + t.out).toLocaleString()}** tokens (${t.inp.toLocaleString()} in, ${t.out.toLocaleString()} out)\n- All chats: **${all.toLocaleString()}** tokens\n- Context window: ${CONTEXT.toLocaleString()} tokens. A personal website doesn't need more\n- Cost: **$0.00**. There is no LLM, so every token is free 🙂`);
+      return say(text, `**Token usage** (estimated, about 4 characters per token)\n\n- This chat: **${(t.inp + t.out).toLocaleString()}** tokens (${t.inp.toLocaleString()} in, ${t.out.toLocaleString()} out)\n- All chats: **${all.toLocaleString()}** tokens\n- Context window: ${CONTEXT.toLocaleString()} tokens. A personal website doesn't need more\n- Cost: **₹0.00**. There is no LLM, so every token is free 🙂`);
     }
     case "help": {
       const list = COMMANDS.map((c) => `- \`/${c.name}${c.args ? " " + c.args : ""}\`: ${c.desc}`).join("\n");
@@ -921,7 +921,7 @@ $("#menuBtn").onclick = () => app.classList.add("open");
 $("#scrim").onclick = () => { app.classList.remove("open"); if (isOverlay()) app.classList.remove("panel-open"); };
 $("#sbToggle").onclick = toggleSidebar;
 $("#panelBtn").onclick = togglePanel;
-$("#tok").onclick = () => toast(`~${Number($("#tok").dataset.n || 0).toLocaleString()} tokens in this chat · $0.00, because there is no LLM 😄`);
+$("#tok").onclick = () => toast(`~${Number($("#tok").dataset.n || 0).toLocaleString()} tokens in this chat · ₹0.00, because there is no LLM 😄`);
 $("#panelClose").onclick = () => setPanel(false);
 // links like [text](chat:contact) inside answers and panel tabs switch chats
 document.addEventListener("click", (e) => {

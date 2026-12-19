@@ -45,7 +45,7 @@ is a decision tree I authored, and I can read every line of it.
 | Slash commands | Type `/` for `/help`, `/chats`, `/goto`, `/next`, `/prev`, `/random`, `/theme`, `/copy`, `/tokens`, `/panel`, `/sidebar`, `/clear`. |
 | Side panel | Live view of the README being read (the active section lights up), plus Snapshot, Timeline and Links tabs. On wide screens drag its left edge to resize it (double-click resets); the width is remembered. |
 | Collapsible sidebar | Collapses to an icon rail. |
-| Token meter | A playful counter in the footer: a ring and a count that tick up as answers stream, plus `≈N tokens` under each answer. Estimates only (about 4 characters per token), and the cost is always $0.00. |
+| Token meter | A playful counter in the footer: a ring and a count that tick up as answers stream, plus `≈N tokens` under each answer. Estimates only (about 4 characters per token), and the cost is always ₹0.00. |
 | Restart with undo | "Restart chat" clears a conversation and offers Undo. |
 | Light and dark | Animated sun and moon toggle. |
 | Mobile first | Swipe gestures, full-screen side panel, thumb-sized buttons. |
