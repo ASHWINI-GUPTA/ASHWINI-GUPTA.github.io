@@ -203,6 +203,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .md pre code { background: none; padding: 0; }
 .md hr { border: 0; border-top: 1px solid var(--line); }
 .md img { max-width: 100%; }
+/* a lone screenshot gets the same height cap as the strip */
+.md p > img:not(.avatar-lg):not(.app-icon) { display: block; height: min(340px, 52vh); width: auto; border-radius: 14px; border: 1px solid var(--line); }
 .md img.app-icon { display: block; width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--line); }
 /* a run of image lines: swipeable strip of screenshots */
 .md .shots { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 2px 8px; margin-right: -4px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
