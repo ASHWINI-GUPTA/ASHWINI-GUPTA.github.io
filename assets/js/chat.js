@@ -105,13 +105,19 @@ function parseSection(body, chatId) {
   return { md: answer.trim(), follow, thinking };
 }
 
-function parseReadme(text, id) {
-  text = text.replace(/\r/g, "");
-  const raw = text;
+// "---\nkey: value\n---" at the top of a file -> { meta, body }
+function parseFront(text) {
   const meta = {};
   const fm = text.match(/^---\n([\s\S]*?)\n---\n?/);
-  if (fm) { fm[1].split("\n").forEach((l) => { const k = l.match(/^(\w+):\s*(.*)$/); if (k) meta[k[1]] = k[2].trim(); }); text = text.slice(fm[0].length); }
-  const [introRaw, ...rest] = text.split(/^## /m);
+  if (!fm) return { meta, body: text };
+  fm[1].split("\n").forEach((l) => { const k = l.match(/^(\w+):\s*(.*)$/); if (k) meta[k[1]] = k[2].trim(); });
+  return { meta, body: text.slice(fm[0].length) };
+}
+
+function parseReadme(text, id) {
+  const raw = text.replace(/\r/g, "");
+  const { meta, body } = parseFront(raw);
+  const [introRaw, ...rest] = body.split(/^## /m);
   const h1 = introRaw.match(/^#\s+(.*)$/m);
   const chat = { id, title: meta.title || (h1 && h1[1]) || id, icon: meta.icon || "fa-regular fa-comment", raw, focus: null, nodes: {} };
   chat.nodes.start = { id: "start", q: chat.title, ...parseSection(introRaw.replace(/^#\s+.*$/m, ""), id) };
@@ -132,7 +138,21 @@ async function fetchText(url) {
   return res.text();
 }
 
+// optional extra side-panel tabs: content/panel/README.md lists them, one markdown file each
+async function loadPanelTabs() {
+  try {
+    const names = [...(await fetchText("content/panel/README.md")).matchAll(/^\s*[-*]\s+\[[^\]]+\]\(([\w-]+\.md)\)/gm)].map((m) => m[1]);
+    const loaded = await Promise.allSettled(names.map(async (f) => {
+      const { meta, body } = parseFront((await fetchText(`content/panel/${f}`)).replace(/\r/g, ""));
+      const id = f.replace(/\.md$/, "");
+      return { id, title: meta.title || id, icon: meta.icon || "fa-regular fa-file", md: body.trim() };
+    }));
+    return loaded.flatMap((r, i) => (r.status === "fulfilled" ? [r.value] : (console.warn(`Skipping panel tab "${names[i]}":`, r.reason.message), [])));
+  } catch { return []; } // the panel tabs are optional
+}
+
 async function loadContent() {
+  const panel = loadPanelTabs(); // runs alongside the chats instead of after them
   const idx = await fetchText("content/README.md");
   const ids = [...idx.matchAll(/^\s*[-*]\s+\[[^\]]+\]\(([\w-]+)\/README\.md\)/gm)].map((m) => m[1]);
   const results = await Promise.allSettled(ids.map(async (id) => parseReadme(await fetchText(`content/${id}/README.md`), id)));
@@ -141,20 +161,7 @@ async function loadContent() {
   if (!files.length) throw new Error("No chats could be loaded from content/");
   chats.push(...files);
   files.forEach((c) => (history[c.id] = []));
-  // optional extra side-panel tabs (content/panel/README.md lists them)
-  try {
-    const pidx = await fetchText("content/panel/README.md");
-    const names = [...pidx.matchAll(/^\s*[-*]\s+\[[^\]]+\]\(([\w-]+\.md)\)/gm)].map((m) => m[1]);
-    const loaded = await Promise.allSettled(names.map(async (f) => {
-      let t = (await fetchText(`content/panel/${f}`)).replace(/\r/g, "");
-      const meta = {};
-      const fm = t.match(/^---\n([\s\S]*?)\n---\n?/);
-      if (fm) { fm[1].split("\n").forEach((l) => { const k = l.match(/^(\w+):\s*(.*)$/); if (k) meta[k[1]] = k[2].trim(); }); t = t.slice(fm[0].length); }
-      const id = f.replace(/\.md$/, "");
-      return { id, title: meta.title || id, icon: meta.icon || "fa-regular fa-file", md: t.trim() };
-    }));
-    loaded.forEach((r, i) => (r.status === "fulfilled" ? panelTabs.push(r.value) : console.warn(`Skipping panel tab "${names[i]}":`, r.reason.message)));
-  } catch { /* panel tabs are optional */ }
+  panelTabs.push(...(await panel));
 }
 
 /* --------------------------- animation ---------------------------- */
@@ -197,14 +204,17 @@ function stepsHtml(entry, upto, running) {
   }).join("");
 }
 
+// copy text and flash the button's icon into a check mark
+function copyText(btn, text) {
+  navigator.clipboard && navigator.clipboard.writeText(text).catch(() => {});
+  const ic = btn.firstChild; ic.className = "fa-solid fa-check";
+  setTimeout(() => (ic.className = "fa-regular fa-copy"), 1200);
+}
+
 function tailHtml(el, entry) {
   const tail = el.querySelector(".tail");
   tail.innerHTML = `<div class="actions"><button type="button" title="Copy" aria-label="Copy"><i class="fa-regular fa-copy"></i></button></div>`;
-  tail.querySelector("button").onclick = (e) => {
-    navigator.clipboard && navigator.clipboard.writeText(entry.md);
-    const ic = e.currentTarget.firstChild; ic.className = "fa-solid fa-check";
-    setTimeout(() => (ic.className = "fa-regular fa-copy"), 1200);
-  };
+  tail.querySelector("button").onclick = (e) => copyText(e.currentTarget, entry.md);
   if (entry.follow.length) {
     const wrap = document.createElement("div");
     wrap.className = "chips";
@@ -275,7 +285,7 @@ async function playBot(entry, token) {
   } else { entry.secs = "0.0"; }
 
   // stream
-  const toks = entry.md.split(/(\s+)/);
+  const toks = entry.md.split(/(!?\[[^\]\n]*\]\([^)\s]*\)|\s+)/); // images and links stay whole while streaming
   const chunk = Math.max(2, Math.ceil(toks.length / 70));
   mdEl.classList.add("cursor");
   for (let i = 0; i < toks.length && !skip && !reduced; i += chunk) {
@@ -479,12 +489,9 @@ function highlightCode(chat, scroll = true) {
   const lines = panelBody.querySelectorAll(".ln");
   if (!lines.length) return;
   const [a, b] = sectionRange(chat, chat.focus);
-  lines.forEach((el, i) => {
-    const on = i >= a && i < b;
-    el.classList.toggle("act", on);
-    el.classList.remove("flash");
-    if (on) { void el.offsetWidth; el.classList.add("flash"); }
-  });
+  lines.forEach((el, i) => { el.classList.toggle("act", i >= a && i < b); el.classList.remove("flash"); });
+  void panelBody.offsetWidth; // one reflow restarts the flash animation for every line
+  if (a >= 0) for (let i = a; i < Math.min(b, lines.length); i++) lines[i].classList.add("flash");
   if (scroll && a >= 0) panelBody.scrollTo({ top: Math.max(0, lines[a].offsetTop - 48), behavior: reduced ? "auto" : "smooth" });
 }
 
@@ -517,11 +524,7 @@ function renderPanel() {
       <span class="seg"><button type="button" data-v="code" class="${readmeView === "code" ? "on" : ""}">Code</button><button type="button" data-v="preview" class="${readmeView === "preview" ? "on" : ""}">Preview</button></span>
       <button type="button" class="icon-btn" id="copyReadme" title="Copy source" aria-label="Copy source"><i class="fa-regular fa-copy"></i></button>`;
     panelSub.querySelectorAll(".seg button").forEach((b) => (b.onclick = () => { readmeView = b.dataset.v; renderPanel(); }));
-    $("#copyReadme").onclick = (e) => {
-      navigator.clipboard && navigator.clipboard.writeText(current.raw);
-      const ic = e.currentTarget.firstChild; ic.className = "fa-solid fa-check";
-      setTimeout(() => (ic.className = "fa-regular fa-copy"), 1200);
-    };
+    $("#copyReadme").onclick = (e) => copyText(e.currentTarget, current.raw);
     if (readmeView === "code") {
       panelBody.classList.remove("pad");
       panelBody.innerHTML = `<div class="code">${codeHtml(current)}</div>`;
@@ -634,6 +637,7 @@ let menuItems = [], menuIdx = 0;
 
 function updateMenu() {
   const v = input.value;
+  if (menu.hidden && !v.startsWith("/")) return; // nothing to open, nothing to close
   let m, items = [];
   if ((m = v.match(/^\/(\w*)$/))) {
     items = COMMANDS.filter((c) => c.name.startsWith(m[1].toLowerCase())).map((c) => ({
@@ -672,6 +676,12 @@ function chooseItem(i) {
 
 /* ------------------------------ theme ------------------------------ */
 
+// colour the phone's browser bar like the page background (--canvas)
+function syncThemeColor() {
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue("--canvas").trim();
+}
+
 function syncThemeBtn() {
   const b = $("#themeBtn");
   if (!b) return;
@@ -683,7 +693,7 @@ function syncThemeBtn() {
 function setTheme(t, from) {
   const root = document.documentElement;
   if (root.dataset.theme === t) return;
-  const apply = () => { root.dataset.theme = t; store.set("theme", t); syncThemeBtn(); };
+  const apply = () => { root.dataset.theme = t; store.set("theme", t); syncThemeBtn(); syncThemeColor(); };
   if (!document.startViewTransition || reduced) {
     root.classList.add("theme-fade"); apply();
     setTimeout(() => root.classList.remove("theme-fade"), 450);
@@ -786,12 +796,15 @@ function selectChat(id, opts = {}) {
   syncRestart();
 }
 
+let sendMode = "";
 function syncSend() {
-  const has = input.value.trim().length > 0;
+  const has = input.value.trim().length > 0, stop = busy && !has;
   sendBtn.disabled = !busy && !has;
-  sendBtn.classList.toggle("stop", busy && !has);
-  sendBtn.innerHTML = busy && !has ? '<i class="fa-solid fa-stop"></i>' : '<i class="fa-solid fa-arrow-up"></i>';
-  sendBtn.setAttribute("aria-label", busy && !has ? "Stop" : "Send");
+  if ((stop ? "stop" : "send") === sendMode) return; // only touch the DOM when the button changes
+  sendMode = stop ? "stop" : "send";
+  sendBtn.classList.toggle("stop", stop);
+  sendBtn.innerHTML = stop ? '<i class="fa-solid fa-stop"></i>' : '<i class="fa-solid fa-arrow-up"></i>';
+  sendBtn.setAttribute("aria-label", stop ? "Stop" : "Send");
 }
 
 function autosize() { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 160) + "px"; }
@@ -1064,7 +1077,7 @@ const lb = (() => {
     return;
   }
   setSidebar(document.documentElement.dataset.sb === "collapsed");
-  syncThemeBtn();
+  syncThemeBtn(); syncThemeColor();
   // wide screens start with the panel open (unless it was closed last time); small ones keep it tucked away
   if (innerWidth > 1100 && store.get("panel") !== "0") app.classList.add("panel-open");
   selectChat(location.hash.slice(1) || chats[0].id, { force: true });

@@ -9,9 +9,18 @@
       content="Ashwini Gupta, Senior Software Engineer. Ask me about my profile, experience, work and writing."
     />
     <link rel="icon" href="./assets/images/ag_avatar.png" type="image/png" />
+    <meta name="theme-color" content="#e3e8f2" />
+
+    <!-- link previews (WhatsApp, LinkedIn, X...): change the title, text and image URL when you make the site yours -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ashwini Gupta · Chat" />
+    <meta property="og:description" content="Ashwini Gupta, Senior Software Engineer. Ask me about my profile, experience, work and writing." />
+    <meta property="og:image" content="https://fnlsg.in/assets/images/ag_avatar.png" />
+    <meta name="twitter:card" content="summary" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
@@ -29,6 +38,8 @@
         if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = t;
         document.documentElement.dataset.sb = get("sb") === "1" ? "collapsed" : "open";
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue("--canvas").trim() || m.content;
       })();
     </script>
   </head>
