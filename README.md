@@ -42,9 +42,10 @@ is a decision tree I authored, and I can read every line of it.
 | Follow-up chips | Tappable suggestions under each answer. They drive the whole conversation. |
 | Thinking + streaming | Each answer shows a collapsible "Thought for 0.6s" block, then types out. |
 | Free text | The message box works. If the text matches a question it answers it, otherwise it says there is no LLM and offers suggestions. |
-| Slash commands | Type `/` for `/help`, `/chats`, `/goto`, `/next`, `/prev`, `/random`, `/theme`, `/copy`, `/panel`, `/sidebar`, `/clear`. |
+| Slash commands | Type `/` for `/help`, `/chats`, `/goto`, `/next`, `/prev`, `/random`, `/theme`, `/copy`, `/tokens`, `/panel`, `/sidebar`, `/clear`. |
 | Side panel | Live view of the README being read (the active section lights up), plus Snapshot, Timeline and Links tabs. On wide screens drag its left edge to resize it (double-click resets); the width is remembered. |
 | Collapsible sidebar | Collapses to an icon rail. |
+| Token meter | A playful counter in the footer: a ring and a count that tick up as answers stream, plus `≈N tokens` under each answer. Estimates only (about 4 characters per token), and the cost is always $0.00. |
 | Restart with undo | "Restart chat" clears a conversation and offers Undo. |
 | Light and dark | Animated sun and moon toggle. |
 | Mobile first | Swipe gestures, full-screen side panel, thumb-sized buttons. |
@@ -223,6 +224,7 @@ present. In panel files, `[Say hi](chat:contact)` opens a chat, and an image who
 | `/random` | Ask a random question |
 | `/theme [light\|dark]` | Switch theme |
 | `/copy` | Copy the conversation |
+| `/tokens` | Estimated token usage for this chat and all chats (always free) |
 | `/panel [tab]` | Toggle the side panel or open a tab (`/panel links`) |
 | `/sidebar` | Collapse or expand the sidebar |
 

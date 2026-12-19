@@ -126,6 +126,7 @@ Top to bottom (search for the banner comments):
 | actions | `answer()`, `follow()`, `startIntro()`: conversation flow. History lives in `history[chatId]` |
 | free text | `bestMatch()`, `freeText()` |
 | side panel | `renderPanel()`, `sectionRange()`, `panelFocus()`: README tab highlighting the active section |
+| tokens | `chatTokens()`, `syncTokens()`: the footer meter, a playful estimate (about 4 characters per token, a made-up 8k window) |
 | slash commands | `COMMANDS`, `command()`, the menu (`updateMenu()`, `chooseItem()`) |
 | theme | `setTheme()`: circular reveal via View Transitions with a fade fallback |
 | restart + undo | `restartChat()`, `toast()` |

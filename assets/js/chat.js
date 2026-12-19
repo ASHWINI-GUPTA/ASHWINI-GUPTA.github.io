@@ -164,6 +164,30 @@ async function loadContent() {
   panelTabs.push(...(await panel));
 }
 
+/* ----------------------------- tokens -----------------------------
+   There is no model, so these are playful estimates: about 4 characters per token. */
+
+const CONTEXT = 8000; // the ring's "context window"
+const est = (s) => Math.ceil((s || "").length / 4);
+const fmtTok = (n) => (n < 1000 ? String(n) : (n / 1000).toFixed(1) + "k");
+
+function chatTokens(chat) {
+  let inp = 0, out = 0;
+  history[chat.id].forEach((e) => {
+    if (e.role === "user") inp += est(e.text);
+    else out += est(e.shown ?? e.md) + (e.secs != null && e.thinking ? est(e.thinking.join(" ")) : 0);
+  });
+  return { inp, out };
+}
+
+function syncTokens() {
+  if (!current) return;
+  const { inp, out } = chatTokens(current), n = inp + out;
+  $("#tokN").textContent = fmtTok(n);
+  $("#tokRing").style.setProperty("--p", Math.min(1, n / CONTEXT));
+  $("#tok").dataset.n = n;
+}
+
 /* --------------------------- animation ---------------------------- */
 
 const sleep = (ms) => skip ? Promise.resolve() : new Promise((r) => { const f = () => { pending.delete(f); r(); }; pending.add(f); setTimeout(f, ms); });
@@ -213,7 +237,8 @@ function copyText(btn, text) {
 
 function tailHtml(el, entry) {
   const tail = el.querySelector(".tail");
-  tail.innerHTML = `<div class="actions"><button type="button" title="Copy" aria-label="Copy"><i class="fa-regular fa-copy"></i></button></div>`;
+  const meta = `≈${est(entry.md) + (entry.thinking ? est(entry.thinking.join(" ")) : 0)} tokens${entry.secs != null ? ` · ${entry.secs}s` : ""}`;
+  tail.innerHTML = `<div class="actions"><button type="button" title="Copy" aria-label="Copy"><i class="fa-regular fa-copy"></i></button><span class="meta">${meta}</span></div>`;
   tail.querySelector("button").onclick = (e) => copyText(e.currentTarget, entry.md);
   if (entry.follow.length) {
     const wrap = document.createElement("div");
@@ -256,7 +281,13 @@ function renderAll() {
   toBottom(true);
 }
 
+// the token meter counts up while the answer streams, then settles on the full text
 async function playBot(entry, token) {
+  entry.shown = ""; syncTokens();
+  try { await playAnswer(entry, token); } finally { delete entry.shown; syncTokens(); }
+}
+
+async function playAnswer(entry, token) {
   const el = botEl();
   thread.append(el);
   const mdEl = el.querySelector(".md"), stepsEl = el.querySelector(".steps");
@@ -289,7 +320,9 @@ async function playBot(entry, token) {
   const chunk = Math.max(2, Math.ceil(toks.length / 70));
   mdEl.classList.add("cursor");
   for (let i = 0; i < toks.length && !skip && !reduced; i += chunk) {
-    mdEl.innerHTML = md(toks.slice(0, i + chunk).join(""));
+    entry.shown = toks.slice(0, i + chunk).join("");
+    mdEl.innerHTML = md(entry.shown);
+    syncTokens();
     toBottom();
     await sleep(24);
     if (!alive()) return;
@@ -315,7 +348,7 @@ function entryFor(chat, node) {
   return { role: "bot", chat: chat.id, node: node.id, md: node.md, follow: node.follow.map((f) => ({ ...f })), thinking: node.thinking || [`Reading content/${chat.id}/README.md`, "Composing answer"], secs: null };
 }
 
-function push(chat, e) { history[chat.id].push(e); syncRestart(); }
+function push(chat, e) { history[chat.id].push(e); syncRestart(); syncTokens(); }
 
 async function answer(chat, nodeId, userText) {
   if (chat !== current) selectChat(chat.id, { quiet: true });
@@ -554,6 +587,7 @@ const COMMANDS = [
   { name: "random", desc: "Ask me something random" },
   { name: "theme", args: "[light|dark]", desc: "Switch theme" },
   { name: "copy", desc: "Copy this conversation" },
+  { name: "tokens", desc: "How many tokens we've used (it's free)" },
   { name: "panel", args: "[tab]", desc: "Toggle the side panel, or open a tab" },
   { name: "sidebar", desc: "Collapse or expand the left menu" },
 ];
@@ -621,6 +655,10 @@ async function command(text) {
       let ok = true;
       try { await navigator.clipboard.writeText(lines.join("\n\n")); } catch { ok = false; }
       return say(text, ok ? `Copied this conversation (${lines.length} messages) to your clipboard.` : "Couldn't access the clipboard in this browser.");
+    }
+    case "tokens": {
+      const t = chatTokens(current), all = chats.reduce((s, c) => { const x = chatTokens(c); return s + x.inp + x.out; }, 0);
+      return say(text, `**Token usage** (estimated, about 4 characters per token)\n\n- This chat: **${(t.inp + t.out).toLocaleString()}** tokens (${t.inp.toLocaleString()} in, ${t.out.toLocaleString()} out)\n- All chats: **${all.toLocaleString()}** tokens\n- Context window: ${CONTEXT.toLocaleString()} tokens. A personal website doesn't need more\n- Cost: **$0.00**. There is no LLM, so every token is free 🙂`);
     }
     case "help": {
       const list = COMMANDS.map((c) => `- \`/${c.name}${c.args ? " " + c.args : ""}\`: ${c.desc}`).join("\n");
@@ -793,7 +831,7 @@ function selectChat(id, opts = {}) {
   chat.focus = lastRead ? lastRead.node : null;
   if (app.classList.contains("panel-open")) renderPanel();
   if (!history[chat.id].length) startIntro(chat);
-  syncRestart();
+  syncRestart(); syncTokens();
 }
 
 let sendMode = "";
@@ -883,6 +921,7 @@ $("#menuBtn").onclick = () => app.classList.add("open");
 $("#scrim").onclick = () => { app.classList.remove("open"); if (isOverlay()) app.classList.remove("panel-open"); };
 $("#sbToggle").onclick = toggleSidebar;
 $("#panelBtn").onclick = togglePanel;
+$("#tok").onclick = () => toast(`~${Number($("#tok").dataset.n || 0).toLocaleString()} tokens in this chat · $0.00, because there is no LLM 😄`);
 $("#panelClose").onclick = () => setPanel(false);
 // links like [text](chat:contact) inside answers and panel tabs switch chats
 document.addEventListener("click", (e) => {
