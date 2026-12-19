@@ -10,6 +10,14 @@ icon: fa-solid fa-link
 - [X: @fnlsg](https://twitter.com/fnlsg)
 - [Email: ashwini@fnlsg.in](mailto:ashwini@fnlsg.in)
 
+### My apps
+
+- [Card Nudge on Google Play](https://play.google.com/store/apps/details?id=in.fnlsg.card)
+- [What's That Word? on Google Play](https://play.google.com/store/apps/details?id=in.fnlsg.wtf)
+- [Card Nudge website](https://nudge.fnlsg.in/)
+- [What's That Word? website](https://wtf.fnlsg.in/)
+- [Card Nudge on GitHub](https://github.com/ASHWINI-GUPTA/Card-Nudge)
+
 ### Worth reading
 
 - [Hybrid caching for the LeadX API](https://engineering.deltax.com/articles/2024-11/HybridCache)
@@ -21,5 +29,6 @@ icon: fa-solid fa-link
 - [Profile](chat:profile)
 - [Experience](chat:experience)
 - [What I do](chat:work)
+- [Projects](chat:projects)
 - [Blog](chat:blog)
 - [Contact](chat:contact)

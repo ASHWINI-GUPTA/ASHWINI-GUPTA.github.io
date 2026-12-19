@@ -40,6 +40,7 @@ I lead a team building scalable backends and pixel-perfect UIs. With .NET we del
 
 - [What's your tech stack?](#stack)
 - [What have you built?](work)
+- [Show me your apps](projects)
 - [How did you get here?](experience)
 
 ## What's your tech stack? {#stack}
