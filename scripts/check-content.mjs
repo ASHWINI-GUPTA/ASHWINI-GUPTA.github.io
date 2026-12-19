@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Sanity-checks everything under content/ so a broken link or duplicate id is
 // caught before it reaches the browser.   Usage:  node scripts/check-content.mjs
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,6 +23,7 @@ for (const id of chatIds) {
   if (!existsSync(join(root, path))) { err(`${path} is listed in content/README.md but does not exist`); continue; }
   const text = read(path).replace(/^---\n[\s\S]*?\n---\n?/, "");
   if (!/^---\n[\s\S]*?\btitle:/.test(read(path))) warn(`${path}: no "title:" in the front matter (the folder name will be used)`);
+  checkImages(path, text);
   const nodes = { start: { follow: [], at: path } };
   const [intro, ...sections] = text.split(/^## /m);
   nodes.start.follow = followUps(intro, id, path);
@@ -37,6 +38,15 @@ for (const id of chatIds) {
       warn(`${path}: {#${m[1]}} has an empty answer`);
   }
   chats[id] = nodes;
+}
+
+// every local image must exist; very large ones slow the site down on phones
+function checkImages(from, text) {
+  for (const m of text.matchAll(/!\[[^\]]*\]\((assets\/[^)\s]+)\)/g)) {
+    const f = join(root, m[1]);
+    if (!existsSync(f)) err(`${from}: image ${m[1]} not found`);
+    else if (statSync(f).size > 150 * 1024) warn(`${from}: image ${m[1]} is ${Math.round(statSync(f).size / 1024)} KB. Resize it (about 720px wide, WebP) so phones load it quickly`);
+  }
 }
 
 function followUps(block, chat, path) {
@@ -64,7 +74,7 @@ if (existsSync(join(root, "content/panel/README.md"))) {
     const path = `content/panel/${f}`;
     if (!existsSync(join(root, path))) { err(`${path} is listed in content/panel/README.md but does not exist`); continue; }
     for (const m of read(path).matchAll(/\]\(chat:([\w-]+)\)/g)) if (!chats[m[1]]) err(`${path}: link to unknown chat "chat:${m[1]}"`);
-    for (const m of read(path).matchAll(/!\[[^\]]*\]\((assets\/[^)\s]+)\)/g)) if (!existsSync(join(root, m[1]))) err(`${path}: image ${m[1]} not found`);
+    checkImages(path, read(path));
   }
 }
 
