@@ -191,11 +191,12 @@ numbered lists, horizontal rules, links (`http(s)`, `mailto:`, and `chat:<id>` t
 
 Three small extras for showing work:
 
-- Several image lines in a row (no blank line between) become one swipeable strip, handy for app screenshots.
+- Several image lines in a row (no blank line between) become a wrapped grid of thumbnails, handy for app screenshots.
+- Tapping any image opens a full-screen viewer: pinch, scroll wheel, double-tap or `+`/`-` to zoom, drag to pan, swipe or arrow keys to move through the set, `Esc` to close.
 - An image whose alt text contains `icon` is shown as a small rounded app icon.
 - A paragraph that is just a link to `https://play.google.com/...` is drawn as a "Get it on Google Play" button.
 
-Keep images small. Screenshots at about 480px wide as WebP are a few tens of KB each, which matters on phones.
+Keep images small. Screenshots at about 720px wide as WebP are 20 to 50 KB each, sharp enough to zoom and light on phones.
 
 ### Side panel tabs
 

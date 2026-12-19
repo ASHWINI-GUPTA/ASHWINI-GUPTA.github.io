@@ -34,7 +34,7 @@ function inline(raw) {
   const codes = [];
   let s = esc(raw).replace(/`([^`]+)`/g, (_, c) => `\u0000${codes.push(c) - 1}\u0000`);
   s = s.replace(/!\[([^\]]*)\]\(((?:https?:\/\/|assets\/)[^)\s]+)\)/g, (_, a, u) =>
-    `<img src="${u}" alt="${a}" decoding="async"${/^avatar/i.test(a) ? ' class="avatar-lg"' : /icon/i.test(a) ? ' class="app-icon"' : ""}>`);
+    `<img src="${u}" alt="${a}" decoding="async"${/^avatar/i.test(a) ? ' class="avatar-lg"' : /icon/i.test(a) ? ' class="app-icon"' : ' tabindex="0" role="button" title="Tap to enlarge"'}>`);
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
     if (/^chat:[\w-]+$/.test(u)) return `<a href="#${u.slice(5)}" data-chat="${u.slice(5)}">${t}</a>`;
     const ext = /^https?:/i.test(u);
@@ -833,6 +833,175 @@ document.addEventListener("click", (e) => {
 });
 $("#themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", $("#themeBtn"));
 addEventListener("hashchange", () => selectChat(location.hash.slice(1)));
+
+/* ---------------------------- image viewer ----------------------------
+   Tap an image in an answer to open it full screen: pinch, wheel, double-tap or +/- to zoom,
+   drag to pan, swipe or arrow keys to move between the images of the same set, Esc to close. */
+
+const lb = (() => {
+  const el = document.createElement("div");
+  el.className = "lb";
+  el.hidden = true;
+  el.setAttribute("role", "dialog");
+  el.setAttribute("aria-modal", "true");
+  el.setAttribute("aria-label", "Image viewer");
+  el.innerHTML = `
+    <div class="lb-stage"><img class="lb-img" alt="" draggable="false"></div>
+    <div class="lb-top"><span class="lb-count"></span>
+      <span class="lb-tools">
+        <button type="button" data-a="out" aria-label="Zoom out"><i class="fa-solid fa-minus"></i></button>
+        <button type="button" data-a="in" aria-label="Zoom in"><i class="fa-solid fa-plus"></i></button>
+        <button type="button" data-a="close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </span></div>
+    <button type="button" class="lb-nav lb-prev" data-a="prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+    <button type="button" class="lb-nav lb-next" data-a="next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+    <div class="lb-cap"></div>`;
+  document.body.appendChild(el);
+  const stage = el.querySelector(".lb-stage"), img = el.querySelector(".lb-img"), count = el.querySelector(".lb-count"), cap = el.querySelector(".lb-cap");
+  let set = [], idx = 0, scale = 1, tx = 0, ty = 0, opener = null;
+  const MAX = 5;
+  const ptrs = new Map();
+  let pinch = null, drag = null, lastTap = 0;
+
+  const apply = (anim) => {
+    img.style.transition = anim ? "transform .2s ease" : "none";
+    img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+    el.classList.toggle("zoomed", scale > 1.01);
+  };
+  const clamp = () => {
+    const r = img.getBoundingClientRect(); // already includes the current scale
+    const mx = Math.max(0, (r.width - stage.clientWidth) / 2), my = Math.max(0, (r.height - stage.clientHeight) / 2);
+    tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty));
+  };
+  const zoomAt = (next, cx, cy) => {
+    next = Math.min(MAX, Math.max(1, next));
+    const k = next / scale;
+    tx = cx - (cx - tx) * k; ty = cy - (cy - ty) * k; scale = next;
+    if (scale === 1) { tx = 0; ty = 0; }
+    apply(false); clamp(); apply(false);
+  };
+  const rel = (e) => { const r = stage.getBoundingClientRect(); return [e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)]; };
+  const reset = () => { scale = 1; tx = 0; ty = 0; apply(true); };
+
+  const show = (n) => {
+    idx = (n + set.length) % set.length;
+    const it = set[idx];
+    scale = 1; tx = 0; ty = 0; apply(false);
+    img.src = it.src; img.alt = it.alt;
+    count.textContent = set.length > 1 ? `${idx + 1} / ${set.length}` : "";
+    cap.textContent = it.alt;
+    el.classList.toggle("single", set.length < 2);
+    set.length > 1 && [set[(idx + 1) % set.length], set[(idx - 1 + set.length) % set.length]].forEach((s) => { new Image().src = s.src; });
+  };
+  const open = (target) => {
+    const group = target.closest(".shots");
+    const nodes = group ? [...group.querySelectorAll("img")] : [target];
+    set = nodes.map((n) => ({ src: n.currentSrc || n.src, alt: n.alt }));
+    opener = target;
+    el.hidden = false;
+    requestAnimationFrame(() => el.classList.add("on"));
+    show(nodes.indexOf(target));
+    el.querySelector('[data-a="close"]').focus({ preventScroll: true });
+  };
+  const close = () => {
+    if (el.hidden) return;
+    el.classList.remove("on");
+    setTimeout(() => { el.hidden = true; img.removeAttribute("src"); }, 160);
+    opener && opener.focus && opener.focus({ preventScroll: true });
+  };
+  const step = (d) => set.length > 1 && show(idx + d);
+
+  el.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-a]");
+    if (!b) return;
+    const a = b.dataset.a;
+    if (a === "close") close();
+    else if (a === "prev") step(-1);
+    else if (a === "next") step(1);
+    else if (a === "in") zoomAt(scale * 1.6, 0, 0);
+    else if (a === "out") zoomAt(scale / 1.6, 0, 0);
+  });
+
+  stage.addEventListener("wheel", (e) => { e.preventDefault(); const [cx, cy] = rel(e); zoomAt(scale * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.002)), cx, cy); }, { passive: false });
+
+  stage.addEventListener("pointerdown", (e) => {
+    try { stage.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()];
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: scale };
+      drag = null;
+    } else {
+      drag = { x: e.clientX, y: e.clientY, tx, ty, t: Date.now(), moved: false };
+    }
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()], r = stage.getBoundingClientRect();
+      const cx = (a.x + b.x) / 2 - (r.left + r.width / 2), cy = (a.y + b.y) / 2 - (r.top + r.height / 2);
+      zoomAt(pinch.s * (Math.hypot(a.x - b.x, a.y - b.y) / pinch.d), cx, cy);
+    } else if (drag) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
+      tx = drag.tx + dx; ty = scale > 1 ? drag.ty + dy : dy * 0.6;
+      if (scale > 1) { apply(false); clamp(); }
+      apply(false);
+    }
+  });
+  const end = (e) => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.delete(e.pointerId);
+    if (pinch) { if (ptrs.size < 2) { pinch = null; if (scale < 1.05) reset(); } return; }
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y, d = drag;
+    drag = null;
+    if (!d.moved && Date.now() - d.t < 300) {
+      // a tap: double-tap toggles zoom, a tap on the dark backdrop closes
+      const now = Date.now();
+      if (e.target !== img && scale === 1) return close();
+      if (now - lastTap < 320) { lastTap = 0; const [cx, cy] = rel(e); scale > 1 ? reset() : zoomAt(2.5, cx, cy); }
+      else lastTap = now;
+      return;
+    }
+    if (scale === 1) {
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { step(dx < 0 ? 1 : -1); return; }
+      if (dy > 110) return close();
+      tx = 0; ty = 0; apply(true);
+    }
+  };
+  stage.addEventListener("pointerup", end);
+  stage.addEventListener("pointercancel", end);
+
+  // keep touches and keys inside the viewer so the sidebar swipe and shortcuts stay quiet
+  ["touchstart", "touchend", "touchmove"].forEach((t) => el.addEventListener(t, (e) => e.stopPropagation(), { passive: true }));
+  window.addEventListener("keydown", (e) => {
+    if (el.hidden) return;
+    const k = e.key;
+    if (k === "Tab") { e.preventDefault(); return; }
+    if (k === "Escape") close();
+    else if (k === "ArrowRight") step(1);
+    else if (k === "ArrowLeft") step(-1);
+    else if (k === "+" || k === "=") zoomAt(scale * 1.6, 0, 0);
+    else if (k === "-" || k === "_") zoomAt(scale / 1.6, 0, 0);
+    else if (k === "0") reset();
+    e.stopImmediatePropagation(); e.preventDefault();
+  }, true);
+  addEventListener("hashchange", close);
+  addEventListener("resize", () => { if (!el.hidden) { clamp(); apply(false); } });
+
+  // open from any image inside an answer (not the avatar or app icon)
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest && e.target.closest(".md img:not(.avatar-lg):not(.app-icon)");
+    if (t) { e.preventDefault(); open(t); }
+  });
+  document.addEventListener("keydown", (e) => {
+    const t = e.target;
+    if ((e.key === "Enter" || e.key === " ") && t.matches && t.matches(".md img[tabindex]")) { e.preventDefault(); open(t); }
+  });
+  return { open, close };
+})();
 
 /* ------------------------------ boot ------------------------------ */
 

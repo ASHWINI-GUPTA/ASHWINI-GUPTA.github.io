@@ -204,11 +204,14 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .md hr { border: 0; border-top: 1px solid var(--line); }
 .md img { max-width: 100%; }
 /* a lone screenshot gets the same height cap as the strip */
-.md p > img:not(.avatar-lg):not(.app-icon) { display: block; height: min(340px, 52vh); width: auto; border-radius: 14px; border: 1px solid var(--line); }
+.md p > img:not(.avatar-lg):not(.app-icon) { display: block; height: min(300px, 46vh); width: auto; border-radius: 14px; }
 .md img.app-icon { display: block; width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--line); }
-/* a run of image lines: swipeable strip of screenshots */
-.md .shots { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 2px 8px; margin-right: -4px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
-.md .shots img { flex: none; height: min(340px, 52vh); width: auto; min-width: 110px; border-radius: 14px; border: 1px solid var(--line); background: var(--code-bg); scroll-snap-align: start; }
+/* a run of image lines: wrapped thumbnails, tap one to open the viewer */
+.md .shots { display: flex; flex-wrap: wrap; gap: 8px; }
+.md .shots img { height: 168px; width: auto; border-radius: 12px; }
+.md img[role="button"] { cursor: zoom-in; border: 1px solid var(--line); background: var(--code-bg); transition: transform .15s, box-shadow .15s, filter .15s; }
+.md img[role="button"]:hover { transform: translateY(-2px); box-shadow: var(--shadow); filter: brightness(1.04); }
+.md img[role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Play Store links look like buttons */
 .md p a[href^="https://play.google.com"] { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; font-size: .92em; text-decoration: none; transition: transform .15s, filter .15s; }
 .md p a[href^="https://play.google.com"]::before { content: "\f3ab"; font: 900 .95em "Font Awesome 6 Brands"; }
@@ -520,3 +523,26 @@ kbd {
 html.theme-fade, html.theme-fade * {
   transition: background-color .4s ease, color .4s ease, border-color .4s ease, box-shadow .4s ease !important;
 }
+
+/* image viewer */
+.lb { position: fixed; inset: 0; z-index: 100; background: rgba(8,10,16,.92); opacity: 0; transition: opacity .16s ease; color: #fff; touch-action: none; overscroll-behavior: contain; }
+.lb.on { opacity: 1; }
+.lb[hidden] { display: none; }
+.lb-stage { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; touch-action: none; cursor: zoom-in; user-select: none; -webkit-user-select: none; }
+.lb.zoomed .lb-stage { cursor: grab; }
+.lb-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; will-change: transform; transform-origin: center; -webkit-user-drag: none; pointer-events: auto; }
+.lb-top { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left)); background: linear-gradient(rgba(0,0,0,.55), transparent); pointer-events: none; }
+.lb-top > * { pointer-events: auto; }
+.lb-count { font: 500 14px var(--mono); opacity: .85; }
+.lb-tools { display: flex; gap: 8px; }
+.lb button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: rgba(30,34,44,.7); color: #fff; font-size: 16px; display: grid; place-items: center; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .15s, transform .15s; }
+.lb button:hover { background: rgba(60,66,82,.85); }
+.lb button:active { transform: scale(.94); }
+.lb button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lb-nav { position: absolute; top: 50%; margin-top: -21px; }
+.lb-prev { left: calc(12px + env(safe-area-inset-left)); } .lb-next { right: calc(12px + env(safe-area-inset-right)); }
+.lb.single .lb-nav { display: none; }
+.lb.zoomed .lb-nav { opacity: 0; pointer-events: none; }
+.lb-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 16px calc(14px + env(safe-area-inset-bottom)); text-align: center; font-size: 13.5px; opacity: .85; background: linear-gradient(transparent, rgba(0,0,0,.55)); pointer-events: none; }
+.lb.zoomed .lb-cap { opacity: 0; }
+@media (max-width: 820px) { .md .shots img { height: 132px; } .lb .lb-nav { display: none; } }
