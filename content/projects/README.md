@@ -5,12 +5,15 @@ icon: fa-solid fa-mobile-screen-button
 
 # Projects
 
-Two Flutter apps I built and published on Google Play. Pick one.
+These are my most recent apps, the ones published on Google Play. They are not everything I have built: more projects live on [GitHub](https://github.com/ASHWINI-GUPTA).
+
+Pick one.
 
 ### Follow-ups
 
 - [Tell me about Card Nudge](#card-nudge)
 - [Tell me about What's That Word?](#wtf)
+- [Where are your other projects?](#more)
 - [How are they built?](#stack)
 
 ## Card Nudge {#card-nudge}
@@ -115,6 +118,18 @@ You can also pick your language (English or Hindi), theme, notifications and lea
 - [Back to What's That Word?](#wtf)
 - [Show me Card Nudge](#card-nudge)
 - [How are they built?](#stack)
+
+## Where are your other projects? {#more}
+
+<!-- thinking: Reading projects/README.md | Pointing to GitHub -->
+
+These two are just the recent ones I have published on Google Play. The rest of my projects, big and small, are on my [GitHub profile](https://github.com/ASHWINI-GUPTA), so that is the best place to look around.
+
+### Follow-ups
+
+- [Show me Card Nudge](#card-nudge)
+- [Show me What's That Word?](#wtf)
+- [What do you do at work?](work)
 
 ## How are they built? {#stack}
 

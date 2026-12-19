@@ -11,7 +11,7 @@ Two main worlds: **.NET** for the backend and **Flutter** for the apps. Pick one
 
 - [The .NET side](#dotnet)
 - [The Flutter side](#flutter)
-- [Show me your apps](projects)
+- [Show me my recent apps](projects)
 - [How do you approach engineering?](#approach)
 
 ## The .NET side {#dotnet}
@@ -58,7 +58,7 @@ Our Flutter expertise lets us turn complex ideas into user-friendly interfaces. 
 
 ### Follow-ups
 
-- [Show me the Flutter apps](projects)
+- [Show me my recent apps](projects)
 - [The .NET side](#dotnet)
 - [How do you approach engineering?](#approach)
 
