@@ -117,25 +117,35 @@ function parseReadme(text, id) {
   return chat;
 }
 
+// fetch a text file and refuse anything that is not a real 200, so a hosting 404 page is never shown as content
+async function fetchText(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${res.status} for ${url}`);
+  return res.text();
+}
+
 async function loadContent() {
-  const idx = await (await fetch("content/README.md")).text();
+  const idx = await fetchText("content/README.md");
   const ids = [...idx.matchAll(/^\s*[-*]\s+\[[^\]]+\]\(([\w-]+)\/README\.md\)/gm)].map((m) => m[1]);
-  const files = await Promise.all(ids.map(async (id) => parseReadme(await (await fetch(`content/${id}/README.md`)).text(), id)));
+  const results = await Promise.allSettled(ids.map(async (id) => parseReadme(await fetchText(`content/${id}/README.md`), id)));
+  const files = [];
+  results.forEach((r, i) => (r.status === "fulfilled" ? files.push(r.value) : console.warn(`Skipping chat "${ids[i]}":`, r.reason.message)));
+  if (!files.length) throw new Error("No chats could be loaded from content/");
   chats.push(...files);
   files.forEach((c) => (history[c.id] = []));
   // optional extra side-panel tabs (content/panel/README.md lists them)
   try {
-    const pidx = await (await fetch("content/panel/README.md")).text();
+    const pidx = await fetchText("content/panel/README.md");
     const names = [...pidx.matchAll(/^\s*[-*]\s+\[[^\]]+\]\(([\w-]+\.md)\)/gm)].map((m) => m[1]);
-    const tabsLoaded = await Promise.all(names.map(async (f) => {
-      let t = (await (await fetch(`content/panel/${f}`)).text()).replace(/\r/g, "");
+    const loaded = await Promise.allSettled(names.map(async (f) => {
+      let t = (await fetchText(`content/panel/${f}`)).replace(/\r/g, "");
       const meta = {};
       const fm = t.match(/^---\n([\s\S]*?)\n---\n?/);
       if (fm) { fm[1].split("\n").forEach((l) => { const k = l.match(/^(\w+):\s*(.*)$/); if (k) meta[k[1]] = k[2].trim(); }); t = t.slice(fm[0].length); }
       const id = f.replace(/\.md$/, "");
       return { id, title: meta.title || id, icon: meta.icon || "fa-regular fa-file", md: t.trim() };
     }));
-    panelTabs.push(...tabsLoaded);
+    loaded.forEach((r, i) => (r.status === "fulfilled" ? panelTabs.push(r.value) : console.warn(`Skipping panel tab "${names[i]}":`, r.reason.message)));
   } catch { /* panel tabs are optional */ }
 }
 
@@ -822,7 +832,8 @@ addEventListener("hashchange", () => selectChat(location.hash.slice(1)));
   try {
     await loadContent();
   } catch (err) {
-    thread.innerHTML = `<div class="error"><h3>Couldn't load the README files</h3><p>This page reads <code>content/*/README.md</code> with <code>fetch</code>, which browsers block on <code>file://</code>. Serve the folder over http, e.g. <code>python -m http.server</code>, or open it on GitHub Pages.</p></div>`;
+    console.error(err);
+    thread.innerHTML = `<div class="error"><h3>Couldn't load the README files</h3><p>This page reads <code>content/*/README.md</code> with <code>fetch</code>. Two usual causes: you opened <code>index.html</code> directly (serve the folder instead, e.g. <code>python -m http.server</code>), or the site is on GitHub Pages without a <code>.nojekyll</code> file, which makes Jekyll rename the markdown files.</p></div>`;
     return;
   }
   setSidebar(document.documentElement.dataset.sb === "collapsed");
