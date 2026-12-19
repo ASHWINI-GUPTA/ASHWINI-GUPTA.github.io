@@ -495,10 +495,13 @@ function panelFocus(chatId, nodeId) {
   if (chat === current && app.classList.contains("panel-open") && tab === "readme" && readmeView === "code") highlightCode(chat);
 }
 
+const TAB_COLORS = ["blue", "teal", "amber", "violet", "rose", "green"]; // see --c-* in chat.css
+
 function renderPanel() {
   panelTabsEl.innerHTML = "";
-  panelTabs.forEach((t) => {
+  panelTabs.forEach((t, n) => {
     const b = document.createElement("button");
+    b.style.setProperty("--tc", `var(--c-${TAB_COLORS[n % TAB_COLORS.length]})`);
     b.type = "button"; b.className = "tab" + (t.id === tab ? " on" : ""); b.setAttribute("role", "tab");
     b.setAttribute("aria-selected", t.id === tab);
     b.innerHTML = `<i class="${t.icon}"></i><span>${esc(t.title)}</span>`;

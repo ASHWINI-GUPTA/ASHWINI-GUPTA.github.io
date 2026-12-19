@@ -17,6 +17,9 @@
   --sbw: 272px;
   --canvas: #e3e8f2;
   --sb-thumb: rgba(102, 112, 133, .32); --sb-thumb-hover: rgba(102, 112, 133, .55);
+  /* icon colours: panel tabs and social brands */
+  --c-blue: #2563eb; --c-teal: #0d9488; --c-amber: #d97706; --c-violet: #7c3aed; --c-rose: #e11d48; --c-green: #16a34a;
+  --sc-gh: #24292f; --sc-in: #0a66c2; --sc-x: #0f1419; --sc-mail: #ea4335;
   --r: 18px;
 }
 :root[data-theme="dark"] {
@@ -34,6 +37,8 @@
   --code-bg: #12141a;
   --canvas: #0d0f13;
   --sb-thumb: rgba(154, 163, 181, .28); --sb-thumb-hover: rgba(154, 163, 181, .5);
+  --c-blue: #5b9dff; --c-teal: #2dd4bf; --c-amber: #fbbf24; --c-violet: #a78bfa; --c-rose: #fb7185; --c-green: #4ade80;
+  --sc-gh: #e6edf3; --sc-in: #58a6ff; --sc-x: #e7e9ea; --sc-mail: #ff7b6f;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
 }
 
@@ -123,6 +128,13 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   border-radius: 10px; color: var(--muted); text-decoration: none; font-size: 15px;
 }
 .socials a:hover, .icon-btn:hover { background: var(--panel-2); color: var(--text); }
+/* social icons wear their brand colour; the hover tints the button with it */
+.socials a { color: var(--sc, var(--muted)); transition: background-color .15s, transform .15s; }
+.socials a:hover { color: var(--sc, var(--text)); background: color-mix(in srgb, var(--sc, var(--muted)) 14%, transparent); transform: translateY(-1px); }
+.socials a[aria-label="GitHub"] { --sc: var(--sc-gh); }
+.socials a[aria-label="LinkedIn"] { --sc: var(--sc-in); }
+.socials a[aria-label="X"] { --sc: var(--sc-x); }
+.socials a[aria-label="Email"] { --sc: var(--sc-mail); }
 
 /* ---------- main ---------- */
 .main {
@@ -354,10 +366,9 @@ kbd {
   font-size: 13px; color: var(--muted); white-space: nowrap;
   border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .15s;
 }
-.tab i { font-size: 12px; }
+.tab i { font-size: 12px; color: var(--tc, var(--muted)); }
 .tab:hover { color: var(--text); }
-.tab.on { color: var(--text); border-bottom-color: var(--accent); font-weight: 500; }
-.tab.on i { color: var(--accent); }
+.tab.on { color: var(--text); border-bottom-color: var(--tc, var(--accent)); font-weight: 500; }
 .panel-head .icon-btn { margin-bottom: 6px; flex-shrink: 0; }
 .panel-sub { display: flex; align-items: center; gap: 8px; padding: 10px 14px; font: 12px var(--mono); color: var(--muted); }
 .panel-sub:empty { display: none; }
