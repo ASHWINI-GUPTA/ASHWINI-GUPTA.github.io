@@ -202,6 +202,15 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .md pre { background: var(--code-bg); padding: 12px 14px; border-radius: 10px; overflow-x: auto; }
 .md pre code { background: none; padding: 0; }
 .md hr { border: 0; border-top: 1px solid var(--line); }
+.md img { max-width: 100%; }
+.md img.app-icon { display: block; width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--line); }
+/* a run of image lines: swipeable strip of screenshots */
+.md .shots { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 2px 8px; margin-right: -4px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.md .shots img { flex: none; height: min(340px, 52vh); width: auto; min-width: 110px; border-radius: 14px; border: 1px solid var(--line); background: var(--code-bg); scroll-snap-align: start; }
+/* Play Store links look like buttons */
+.md p a[href^="https://play.google.com"] { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; font-size: .92em; text-decoration: none; transition: transform .15s, filter .15s; }
+.md p a[href^="https://play.google.com"]::before { content: "\f3ab"; font: 900 .95em "Font Awesome 6 Brands"; }
+.md p a[href^="https://play.google.com"]:hover { filter: brightness(1.1); transform: translateY(-1px); }
 .cursor::after {
   content: ""; display: inline-block; width: 8px; height: 1.05em; margin-left: 2px;
   background: var(--accent); vertical-align: text-bottom; border-radius: 2px; animation: blink 1s steps(2) infinite;

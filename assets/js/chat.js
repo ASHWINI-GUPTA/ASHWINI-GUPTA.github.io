@@ -34,7 +34,7 @@ function inline(raw) {
   const codes = [];
   let s = esc(raw).replace(/`([^`]+)`/g, (_, c) => `\u0000${codes.push(c) - 1}\u0000`);
   s = s.replace(/!\[([^\]]*)\]\(((?:https?:\/\/|assets\/)[^)\s]+)\)/g, (_, a, u) =>
-    `<img src="${u}" alt="${a}"${/^avatar/i.test(a) ? ' class="avatar-lg"' : ""}>`);
+    `<img src="${u}" alt="${a}" decoding="async"${/^avatar/i.test(a) ? ' class="avatar-lg"' : /icon/i.test(a) ? ' class="app-icon"' : ""}>`);
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
     if (/^chat:[\w-]+$/.test(u)) return `<a href="#${u.slice(5)}" data-chat="${u.slice(5)}">${t}</a>`;
     const ext = /^https?:/i.test(u);
@@ -44,6 +44,8 @@ function inline(raw) {
   s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
   return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[i]}</code>`);
 }
+
+const IMG_LINE = /^\s*!\[[^\]]*\]\((?:https?:\/\/|assets\/)[^)\s]+\)\s*$/;
 
 function md(src) {
   const lines = src.split("\n");
@@ -72,6 +74,12 @@ function md(src) {
         items.push(`<li>${inline(t)}</li>`);
       }
       out += `<${ordered ? "ol" : "ul"}>${items.join("")}</${ordered ? "ol" : "ul"}>`; continue;
+    }
+    if (IMG_LINE.test(l)) {
+      // consecutive image-only lines become one swipeable strip (a single one stays a plain image)
+      const imgs = [];
+      while (i < lines.length && IMG_LINE.test(lines[i])) imgs.push(inline(lines[i++].trim()));
+      out += imgs.length > 1 ? `<div class="shots">${imgs.join("")}</div>` : `<p>${imgs[0]}</p>`; continue;
     }
     const buf = [];
     while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|```|>|\s*([-*]|\d+\.)\s+)/.test(lines[i])) buf.push(lines[i++]);

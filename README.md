@@ -189,6 +189,14 @@ Headings, paragraphs, **bold**, *italic*, `inline code`, fenced code blocks, blo
 numbered lists, horizontal rules, links (`http(s)`, `mailto:`, and `chat:<id>` to open a chat) and images
 (`https://...` or `assets/...`). Not supported: tables, nested lists, raw HTML.
 
+Three small extras for showing work:
+
+- Several image lines in a row (no blank line between) become one swipeable strip, handy for app screenshots.
+- An image whose alt text contains `icon` is shown as a small rounded app icon.
+- A paragraph that is just a link to `https://play.google.com/...` is drawn as a "Get it on Google Play" button.
+
+Keep images small. Screenshots at about 480px wide as WebP are a few tens of KB each, which matters on phones.
+
 ### Side panel tabs
 
 `content/panel/README.md` lists the extra tabs, one markdown file each:
