@@ -43,7 +43,7 @@ is a decision tree I authored, and I can read every line of it.
 | Thinking + streaming | Each answer shows a collapsible "Thought for 0.6s" block, then types out. |
 | Free text | The message box works. If the text matches a question it answers it, otherwise it says there is no LLM and offers suggestions. |
 | Slash commands | Type `/` for `/help`, `/chats`, `/goto`, `/next`, `/prev`, `/random`, `/theme`, `/copy`, `/panel`, `/sidebar`, `/clear`. |
-| Side panel | Live view of the README being read (the active section lights up), plus Snapshot, Timeline and Links tabs. |
+| Side panel | Live view of the README being read (the active section lights up), plus Snapshot, Timeline and Links tabs. On wide screens drag its left edge to resize it (double-click resets); the width is remembered. |
 | Collapsible sidebar | Collapses to an icon rail. |
 | Restart with undo | "Restart chat" clears a conversation and offers Undo. |
 | Light and dark | Animated sun and moon toggle. |

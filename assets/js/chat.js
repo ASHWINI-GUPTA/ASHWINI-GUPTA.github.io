@@ -393,6 +393,49 @@ function setPanel(open) {
   if (open) renderPanel();
 }
 const togglePanel = () => setPanel(!app.classList.contains("panel-open"));
+
+/* panel width: drag the handle on its left edge (desktop only), remembered between visits */
+const PANEL_W = { def: 420, min: 340, max: 760, keep: 440 };
+const panelMax = () => Math.max(PANEL_W.min, Math.min(PANEL_W.max, innerWidth - $(".sidebar").offsetWidth - PANEL_W.keep - 24));
+const setPanelW = (w, save) => {
+  w = Math.round(Math.min(panelMax(), Math.max(PANEL_W.min, w)));
+  document.documentElement.style.setProperty("--panel-w", w + "px");
+  $("#panelResize").setAttribute("aria-valuenow", w);
+  if (save) store.set("panelw", String(w));
+  return w;
+};
+const curPanelW = () => parseInt(getComputedStyle(document.documentElement).getPropertyValue("--panel-w"), 10) || PANEL_W.def;
+(() => {
+  const h = $("#panelResize");
+  h.setAttribute("aria-valuemin", PANEL_W.min); h.setAttribute("aria-valuemax", PANEL_W.max);
+  const saved = parseInt(store.get("panelw"), 10);
+  setPanelW(saved || PANEL_W.def);
+  let drag = null;
+  h.addEventListener("pointerdown", (e) => {
+    if (isOverlay()) return;
+    try { h.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
+    drag = { x: e.clientX, w: curPanelW() };
+    app.classList.add("resizing"); document.documentElement.classList.add("resizing");
+    e.preventDefault();
+  });
+  h.addEventListener("pointermove", (e) => { if (drag) setPanelW(drag.w + (drag.x - e.clientX)); });
+  const end = () => {
+    if (!drag) return;
+    drag = null;
+    app.classList.remove("resizing"); document.documentElement.classList.remove("resizing");
+    store.set("panelw", String(curPanelW()));
+  };
+  h.addEventListener("pointerup", end);
+  h.addEventListener("pointercancel", end);
+  h.addEventListener("dblclick", () => setPanelW(PANEL_W.def, true));
+  h.addEventListener("keydown", (e) => {
+    const d = { ArrowLeft: 24, ArrowRight: -24 }[e.key];
+    if (d) { e.preventDefault(); setPanelW(curPanelW() + d, true); }
+    else if (e.key === "Home") { e.preventDefault(); setPanelW(PANEL_W.min, true); }
+    else if (e.key === "End") { e.preventDefault(); setPanelW(PANEL_W.max, true); }
+  });
+  addEventListener("resize", () => setPanelW(curPanelW())); // keep it inside the window
+})();
 function openTab(id) { tab = panelTabs.some((t) => t.id === id) ? id : "readme"; setPanel(true); renderPanel(); }
 
 function setSidebar(collapsed) {

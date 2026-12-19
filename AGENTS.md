@@ -137,7 +137,7 @@ Top to bottom (search for the banner comments):
 | UI wiring | sidebar, composer, keyboard shortcuts, touch/swipe handling, `selectChat()` |
 | boot | `loadContent()`, then `selectChat()` |
 
-State persisted in `localStorage`: `theme`, `sb` (sidebar collapsed), `panel` (side panel open/closed).
+State persisted in `localStorage`: `theme`, `sb` (sidebar collapsed), `panel` (side panel open/closed), `panelw` (side panel width in px).
 
 ## CSS notes: `assets/css/chat.css`
 
