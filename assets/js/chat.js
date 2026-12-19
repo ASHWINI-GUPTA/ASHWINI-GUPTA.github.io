@@ -870,7 +870,9 @@ const lb = (() => {
   };
   const clamp = () => {
     const r = img.getBoundingClientRect(); // already includes the current scale
-    const mx = Math.max(0, (r.width - stage.clientWidth) / 2), my = Math.max(0, (r.height - stage.clientHeight) / 2);
+    // the image may be smaller than the screen, so allow panning until its edge reaches the resting frame
+    const mx = Math.max(0, (r.width - r.width / scale) / 2, (r.width - stage.clientWidth) / 2);
+    const my = Math.max(0, (r.height - r.height / scale) / 2, (r.height - stage.clientHeight) / 2);
     tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty));
   };
   const zoomAt = (next, cx, cy) => {

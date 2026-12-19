@@ -530,7 +530,8 @@ html.theme-fade, html.theme-fade * {
 .lb[hidden] { display: none; }
 .lb-stage { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; touch-action: none; cursor: zoom-in; user-select: none; -webkit-user-select: none; }
 .lb.zoomed .lb-stage { cursor: grab; }
-.lb-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; will-change: transform; transform-origin: center; -webkit-user-drag: none; pointer-events: auto; }
+/* shown small, in a phone-shaped frame; zoom to look closer */
+.lb-img { box-sizing: border-box; max-width: min(88vw, 400px); max-height: min(80vh, 720px); width: auto; height: auto; object-fit: contain; border: 7px solid #0b0d12; border-radius: 30px; background: #0b0d12; box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 24px 70px rgba(0,0,0,.55); will-change: transform; transform-origin: center; -webkit-user-drag: none; pointer-events: auto; }
 .lb-top { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left)); background: linear-gradient(rgba(0,0,0,.55), transparent); pointer-events: none; }
 .lb-top > * { pointer-events: auto; }
 .lb-count { font: 500 14px var(--mono); opacity: .85; }
