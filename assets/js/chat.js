@@ -1,6 +1,12 @@
 "use strict";
 
 /* ------------------------------------------------------------------
+ * Site identity: change these values when you make the site your own.
+ * (The rest of the personal details live in index.html and content/.)
+ * ------------------------------------------------------------------ */
+const SITE = { name: "Ashwini Gupta", first: "Ashwini", avatar: "./assets/images/ag_avatar.png" };
+
+/* ------------------------------------------------------------------
  * Content is plain markdown:  content/README.md  (chat index)
  *                             content/<chat>/README.md  (one per chat)
  * See the how-to comment at the top of content/profile/README.md.
@@ -153,7 +159,7 @@ function userEl(text) {
 function botEl() {
   const d = document.createElement("div");
   d.className = "msg bot";
-  d.innerHTML = `<div class="avatar"><img src="./assets/images/ag_avatar.png" alt="" /></div>
+  d.innerHTML = `<div class="avatar"><img src="${SITE.avatar}" alt="" /></div>
     <div class="body"><details class="thinking" hidden><summary><i class="fa-solid fa-chevron-right chev"></i><span class="label"></span></summary><ul class="steps"></ul></details>
     <div class="md"></div><div class="tail"></div></div>`;
   return d;
@@ -543,7 +549,7 @@ async function command(text) {
       return answer(pick.c, pick.n.id, text);
     }
     case "copy": {
-      const lines = history[current.id].map((e) => (e.role === "user" ? "You: " : "Ashwini: ") + (e.text || e.md));
+      const lines = history[current.id].map((e) => (e.role === "user" ? "You: " : `${SITE.first}: `) + (e.text || e.md));
       let ok = true;
       try { await navigator.clipboard.writeText(lines.join("\n\n")); } catch { ok = false; }
       return say(text, ok ? `Copied this conversation (${lines.length} messages) to your clipboard.` : "Couldn't access the clipboard in this browser.");
@@ -698,7 +704,7 @@ function selectChat(id, opts = {}) {
   $("#topIcon").className = chat.icon;
   $("#topTitle").textContent = chat.title;
   $("#topFile").textContent = `${chat.id}/README.md`;
-  document.title = `${chat.title} · Ashwini Gupta`;
+  document.title = `${chat.title} · ${SITE.name}`;
   renderSidebar();
   if (opts.quiet && !history[chat.id].length) {
     // jumping straight to a specific question: show the greeting without animation
