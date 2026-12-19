@@ -1,35 +1,110 @@
-# Chat-style personal site
+# A website you talk to
 
-A personal website that looks and feels like talking to an AI assistant, with **no AI behind it**.
-Visitors pick a chat on the left (Profile, Experience, Blog, ...), tap suggested questions, and watch
-"thinking" steps and streamed answers appear. Every answer is a section of a plain markdown file
-that you write.
+My personal site, rebuilt as a chat. You pick a topic on the left, tap a question, and watch it
+"think" and answer, the way you would with an AI assistant.
 
-Live example: <https://fnlsg.in>
+**There is no AI behind it.** Every answer is a section of a markdown file that I wrote.
 
-- No build step, no framework, no npm install. Static HTML + CSS + one JavaScript file.
-- All content lives in `content/` as markdown, so editing the site means editing text.
-- Works on phones first: swipe gestures, full-screen side panel, thumb-sized chips.
-- Light and dark themes with an animated sun/moon toggle.
-- Hostable for free on GitHub Pages.
+Live: <https://fnlsg.in>
 
-## What visitors get
+---
+
+## Why I built it this way
+
+Most of us now spend our day talking to agents and LLMs. The chat box has become the default way
+we ask software for things, so I wanted my own site to feel like that instead of like a brochure.
+
+Three ideas sit behind it.
+
+**1. The interface is a conversation.**
+Chats on the left (Profile, Experience, Blog...), a message box at the bottom, follow-up
+suggestions under every answer, "thinking" steps, streamed text, slash commands. It is the same
+shape as the tools people already know, so nobody has to learn my site.
+
+**2. English is the new programming language.**
+I did not write most of this code by hand. I described what I wanted in plain English to a coding
+agent (Claude Code or Codex). 
+The site itself follows the same idea. The "program" is English too: the content is markdown files,
+and making the site yours is also a matter of telling an agent what you want in English.
+
+**3. Predictable beats clever, for a personal site.**
+No LLM at runtime means it is free to host, instant, works offline once loaded, and can never make
+up something about my career. The buttons are the guardrails. The conversation feels live, but it
+is a decision tree I authored, and I can read every line of it.
+
+---
+
+## What you get
 
 | Feature | What it does |
 | --- | --- |
 | Chats | A sidebar of topics. Each one keeps its own conversation. |
 | Follow-up chips | Tappable suggestions under each answer. They drive the whole conversation. |
 | Thinking + streaming | Each answer shows a collapsible "Thought for 0.6s" block, then types out. |
-| Free text | The message box works. If the text matches a question it answers it, otherwise it politely says there is no LLM and offers suggestions. |
+| Free text | The message box works. If the text matches a question it answers it, otherwise it says there is no LLM and offers suggestions. |
 | Slash commands | Type `/` for `/help`, `/chats`, `/goto`, `/next`, `/prev`, `/random`, `/theme`, `/copy`, `/panel`, `/sidebar`, `/clear`. |
-| Side panel | A right-hand panel with a live view of the README being read (the active section is highlighted), plus Snapshot, Timeline and Links tabs. |
+| Side panel | Live view of the README being read (the active section lights up), plus Snapshot, Timeline and Links tabs. |
 | Collapsible sidebar | Collapses to an icon rail. |
 | Restart with undo | "Restart chat" clears a conversation and offers Undo. |
+| Light and dark | Animated sun and moon toggle. |
+| Mobile first | Swipe gestures, full-screen side panel, thumb-sized buttons. |
 
 Keyboard: `↑`/`↓` in the box recall earlier messages, `Alt`+`↑`/`↓` switch chats, `Ctrl`+`B` toggles the
 sidebar, `Ctrl`+`.` toggles the panel, `/` focuses the box.
 
-## Quick start
+It is plain HTML, CSS and one JavaScript file. No framework, no build step, no `npm install`.
+
+---
+
+## How I built it (and how you can get the same thing)
+
+I started with an ordinary portfolio template from GitHub. It did its job, but it looked like every
+other portfolio. Then I opened a coding agent in the repo and had a conversation. No design file, no
+spec, just a series of small asks, each one looked at in the browser before the next. Roughly:
+
+| Step | What I asked for, in plain English |
+| ---: | --- |
+| 1 | "Make my site look like an LLM chat. Chats on the left (profile, experience...), a message box that doesn't need an LLM, and follow-up buttons that lead to more follow-ups. Include the thinking, streaming, all of it." |
+| 2 | "JSON isn't good enough for the content. Use README files instead." |
+| 3 | "Make the primary colour blue. Add slash commands, and a way to move between conversations." |
+| 4 | "In the footer say made with love from agents, no LLM here." |
+| 5 | "Make the menu collapsible, and add a right-hand panel like Claude's artifacts tab, with the README and a few useful tabs." |
+| 6 | "Use rounded cards like VS Code. A small round collapse button. Put my name, role and social links at the bottom." |
+| 7 | "Most traffic will be mobile, get that right." |
+| 8 | Polish: a better Restart button, a bigger avatar, a sun and moon theme animation, bigger social icons. |
+| 9 | "Prod is broken" (I pasted the error and a screenshot). It turned out GitHub Pages was rewriting my markdown files; the agent found it and fixed it. |
+| 10 | "Write a README and an agent README so anyone can clone this and make it their own." |
+
+What I learned doing it that way:
+
+- **Describe the experience, not the code.** "It should feel like talking to an LLM" got me further than any technical instruction.
+- **Iterate in small steps and look at every result.** One ask, render it, react.
+- **Show, don't tell.** I pasted screenshots of VS Code and of another app and said "like this". Agents are good at that.
+- **Paste the real error.** When production broke, the screenshot and the error text were enough.
+- **Put the rules in a file.** [AGENTS.md](AGENTS.md) is how the next agent (or the next person) learns the conventions without me explaining them.
+- **Test where your users are.** I checked it at phone width, because that is where most visitors will be.
+
+### Do it yourself, in English
+
+Clone this repo, open it in a coding agent (Claude Code, Cursor, Copilot, whatever you use) and say:
+
+> Follow AGENTS.md and make this site mine. Interview me first, and don't invent anything about me.
+
+The agent will ask for your name, photo, links, work history and writing, rewrite the content, and
+check its own work. [AGENTS.md](AGENTS.md) tells it how.
+
+Want to build one from scratch for a different kind of site (a product page, a restaurant, a
+newsletter)? The same recipe works. A starting prompt:
+
+> I want my site to look and feel like a chat with an AI assistant, but with no LLM behind it.
+> Chats on the left, one per topic. A message box at the bottom. Under every answer, 2 to 4 follow-up
+> buttons that lead to other answers. Show "thinking" steps and stream the text. Keep all content in
+> markdown files I can edit, not in the code. Plain HTML, CSS and JavaScript, no build step, hosted on
+> GitHub Pages. Make it work well on a phone first. Start simple and I'll tell you what to change.
+
+---
+
+## Get it running
 
 ```bash
 git clone https://github.com/<you>/<you>.github.io.git
@@ -42,11 +117,9 @@ Open <http://localhost:8000>.
 > Opening `index.html` by double-clicking will not work. The page loads the markdown files with
 > `fetch`, which browsers block on `file://`. Any static server is fine.
 
-## Make it yours
+## Make it yours by hand
 
-The fastest route is to hand this repo to a coding agent and say
-*"Follow AGENTS.md and make this site mine. Ask me for anything you need."*
-See [AGENTS.md](AGENTS.md). To do it by hand, work through this list:
+If you would rather do it yourself, work through this list:
 
 1. **Your name.** `SITE` at the top of `assets/js/chat.js` (name and photo path), and the name, role and `<title>`/description in `index.html`.
 2. **Your photo.** Overwrite `assets/images/ag_avatar.png` with your own square image (400px or more is plenty). If you use a different filename, update every reference: `grep -rn ag_avatar .` (it appears in `SITE` in `chat.js`, twice in `index.html`, and in `content/panel/snapshot.md`).
@@ -56,11 +129,14 @@ See [AGENTS.md](AGENTS.md). To do it by hand, work through this list:
 6. **Your side panel.** Edit `content/panel/snapshot.md`, `timeline.md` and `links.md`.
 7. **Your domain.** Delete the `CNAME` file, or put your own domain in it.
 8. **Your colour.** Change `--accent` in `assets/css/chat.css` (see [Theming](#theming)).
-9. **Check it.** Run `node scripts/check-content.mjs` to catch broken links and duplicate ids, then look at the site on a phone-sized window.
+9. **Check it.** Run `node scripts/check-content.mjs` to catch broken links and duplicate ids, then look at the site at phone width.
+
+---
 
 ## Writing content
 
-Each chat is one file: `content/<chat>/README.md`. The folder name is the chat's id.
+Each chat is one file: `content/<chat>/README.md`. The folder name is the chat's id. It is just English with
+a few conventions.
 
 ```markdown
 ---
@@ -156,14 +232,18 @@ Colours are CSS variables at the top of `assets/css/chat.css`, with a light set 
 
 Fonts are Inter and JetBrains Mono from Google Fonts; icons are Font Awesome from a CDN (both set in `index.html`).
 
+Or just ask your agent: "make the primary colour green".
+
 ## Deploy to GitHub Pages
 
 1. Name the repository `<your-username>.github.io` (this makes it your user site).
 2. Push to `main`.
 3. In the repo go to **Settings → Pages**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
-
-Keep the empty **`.nojekyll`** file in the repo root. Without it GitHub Pages runs Jekyll, which converts every markdown file that has front matter into `.html`, so the site cannot find its own content (the chat then shows GitHub's "404 File not found" page as text).
 4. Visit `https://<your-username>.github.io`.
+
+Keep the empty **`.nojekyll`** file in the repo root. Without it GitHub Pages runs Jekyll, which converts every
+markdown file that has front matter into `.html`, so the site cannot find its own content (the chat then shows
+GitHub's "404 File not found" page as text). This one only shows up after deploying, so it is worth knowing about.
 
 For a custom domain, put it in a `CNAME` file at the repo root and add the DNS records GitHub lists.
 If you do not have one, delete `CNAME`.
@@ -200,7 +280,3 @@ original template and are no longer used. You can delete them.
 - **Old content after an edit**: the browser cached the markdown. Hard refresh (`Ctrl`+`Shift`+`R`).
 - **A follow-up chip does nothing useful**: its target does not exist. The checker reports these.
 
-## License
-
-Add the license you want to use here. If you started from someone else's template, keep their license
-and attribution too.
