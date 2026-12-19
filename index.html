@@ -2,510 +2,137 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hakuna Matata: The programmer's mantra for a bug-free life...</title>
-
-    <link
-      rel="shortcut icon"
-      href="./assets/images/ag_avatar.png"
-      type="image/x-icon"
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Ashwini Gupta · Chat</title>
+    <meta
+      name="description"
+      content="Ashwini Gupta, Senior Software Engineer. Ask me about my profile, experience, work and writing."
     />
-
-    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="icon" href="./assets/images/ag_avatar.png" type="image/png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-
-    <!-- Font Awesome CDN -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
+    <link rel="stylesheet" href="./assets/css/chat.css" />
+    <script>
+      // apply saved theme and layout before paint
+      (function () {
+        var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+        var t = get("theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+        document.documentElement.dataset.sb = get("sb") === "1" ? "collapsed" : "open";
+      })();
+    </script>
   </head>
 
   <body>
-    <main>
-      <!-- Contact card -->
-      <aside class="sidebar" data-sidebar>
-        <div class="sidebar-info">
-          <figure class="avatar-box">
-            <img
-              src="./assets/images/ag_avatar.png"
-              alt="Ashwini Gupta"
-              width="80"
-            />
-          </figure>
+    <div class="app" id="app">
+      <div class="scrim" id="scrim"></div>
 
-          <div class="info-content">
-            <h1 class="name" title="Richard hanrick">Ashwini Gupta</h1>
-
-            <p class="title">Senior Software Engineer</p>
-          </div>
-
-          <button class="info_more-btn" data-sidebar-btn>
-            <span>Show Contacts</span>
-            <i class="fa-solid fa-chevron-down"></i>
+      <aside class="sidebar" id="sidebar" aria-label="Chats">
+        <div class="sb-top">
+          <button class="new-chat fresh" id="resetChat" type="button" title="Nothing to restart yet" aria-label="Restart this chat">
+            <i class="fa-solid fa-rotate-right"></i><span>Restart chat</span>
+          </button>
+          <button class="collapse-btn" id="sbToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar (Ctrl+B)">
+            <i class="fa-solid fa-chevron-left"></i>
           </button>
         </div>
 
-        <div class="sidebar-info_more">
-          <div class="separator"></div>
+        <div class="sb-label">Chats</div>
+        <nav class="chat-list" id="chatList"></nav>
 
-          <ul class="contacts-list">
-            <li class="contact-item">
-              <div class="icon-box">
-                <i class="fa-regular fa-envelope"></i>
+        <div class="sb-profile">
+          <img class="me-avatar" src="./assets/images/ag_avatar.png" alt="Ashwini Gupta" width="60" height="60" />
+          <div class="me-body">
+            <div class="me-name">Ashwini Gupta</div>
+            <div class="me-role">Senior Software Engineer</div>
+            <div class="sb-actions">
+              <div class="socials">
+                <a href="https://github.com/ASHWINI-GUPTA" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/ashwinigupta4455/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://twitter.com/fnlsg" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="mailto:ashwini@fnlsg.in" aria-label="Email" title="Email"><i class="fa-regular fa-envelope"></i></a>
               </div>
-
-              <div class="contact-info">
-                <p class="contact-title">Email</p>
-
-                <a href="mailto:ashwini@fnlsg.in" class="contact-link"
-                  >ashwini@fnlsg.in</a
-                >
-              </div>
-            </li>
-
-            <li class="contact-item">
-              <div class="icon-box">
-                <i class="fa-solid fa-location-dot"></i>
-              </div>
-
-              <div class="contact-info">
-                <p class="contact-title">Location</p>
-
-                <address lang="en">Bhopal, Madhya Pradesh, IN</address>
-              </div>
-            </li>
-          </ul>
-
-          <div class="separator"></div>
-
-          <ul class="social-list">
-            <li class="social-item">
-              <a href="https://twitter.com/fnlsg" class="social-link" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-x-twitter"></i>
-              </a>
-            </li>
-            <li class="social-item">
-              <a
-                href="https://www.linkedin.com/in/ashwinigupta4455/"
-                class="social-link"
-                aria-label="LinkedIn"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="fa-brands fa-linkedin"></i>
-              </a>
-            </li>
-            <li class="social-item">
-              <a href="https://github.com/ASHWINI-GUPTA" class="social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-github"></i>
-              </a>
-            </li>
-          </ul>
+              <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme" title="Toggle theme">
+                <svg class="theme-icon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+                  <mask id="moonMask"><rect x="0" y="0" width="24" height="24" fill="#fff"/><circle class="moon-cut" cx="12" cy="12" r="7.5" fill="#000"/></mask>
+                  <circle class="sun-core" cx="12" cy="12" r="9" fill="currentColor" mask="url(#moonMask)"/>
+                  <g class="sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1.6" x2="12" y2="3.8" transform="rotate(0 12 12)"/><line x1="12" y1="1.6" x2="12" y2="3.8" transform="rotate(45 12 12)"/><line x1="12" y1="1.6" x2="12" y2="3.8" transform="rotate(90 12 12)"/><line x1="12" y1="1.6" x2="12" y2="3.8" transform="rotate(135 12 12)"/><line x1="12" y1="1.6" x2="12" y2="3.8" transform="rotate(180 12 12)"/><line x1="12" y1="1.6" x2="12" y2="3.8" transform="rotate(225 12 12)"/><line x1="12" y1="1.6" x2="12" y2="3.8" transform="rotate(270 12 12)"/><line x1="12" y1="1.6" x2="12" y2="3.8" transform="rotate(315 12 12)"/></g>
+                </svg>
+              </button>
+            </div>
+          </div>
         </div>
       </aside>
 
-      <!-- Nav -->
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open chats">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div class="topbar-title">
+            <i id="topIcon"></i>
+            <span id="topTitle">Profile</span>
+          </div>
+          <button class="topbar-note" id="panelBtn" type="button" aria-label="Toggle side panel" title="Toggle side panel (Ctrl+.)">
+            <i class="fa-regular fa-file-lines"></i><span id="topFile">README.md</span>
+            <i class="fa-solid fa-table-columns flip"></i>
+          </button>
+        </header>
 
-      <div class="main-content">
-        <nav class="navbar">
-          <ul class="navbar-list">
-            <li class="navbar-item">
-              <button class="navbar-link active" data-nav-link>About</button>
-            </li>
+        <section class="scroller" id="scroller" aria-live="polite">
+          <div class="thread" id="thread"></div>
+        </section>
 
-            <li class="navbar-item">
-              <button class="navbar-link" data-nav-link>Resume</button>
-            </li>
+        <footer class="composer-wrap">
+          <div class="slash-menu" id="slashMenu" role="listbox" hidden></div>
+          <form class="composer" id="composer" autocomplete="off">
+            <button id="slashBtn" class="slash-btn" type="button" aria-label="Show commands" title="Commands">/</button>
+            <textarea
+              id="input"
+              rows="1"
+              enterkeyhint="send"
+              autocapitalize="sentences"
+              placeholder="Ask something, or type / for commands…"
+              aria-label="Message"
+            ></textarea>
+            <button id="send" type="submit" aria-label="Send" disabled>
+              <i class="fa-solid fa-arrow-up"></i>
+            </button>
+          </form>
+          <p class="fineprint">
+            <span class="made">Made with <svg class="heart" viewBox="0 0 24 24" width="13" height="13" role="img" aria-label="love"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 5 6 5c2 0 3.4 1 4.2 2.3h3.6C14.6 6 16 5 18 5c3.3 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg> from agents</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>No LLM here</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span class="opt">Every answer is a README in
+              <a href="https://github.com/ASHWINI-GUPTA/ASHWINI-GUPTA.github.io/tree/main/content" target="_blank" rel="noopener noreferrer">/content</a></span>
+          </p>
+        </footer>
+      </main>
 
-            <li class="navbar-item">
-              <button class="navbar-link" data-nav-link>Blog</button>
-            </li>
-          </ul>
-        </nav>
+      <aside class="panel" id="panel" aria-label="Side panel">
+        <div class="panel-inner">
+          <div class="panel-head">
+            <div class="tabs" id="panelTabs" role="tablist"></div>
+            <button class="icon-btn" id="panelClose" type="button" aria-label="Close panel"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="panel-sub" id="panelSub"></div>
+          <div class="panel-body" id="panelBody"></div>
+        </div>
+      </aside>
+    </div>
 
-        <!-- About -->
-
-        <article class="about active" data-page="about">
-          <header>
-            <h2 class="h2 article-title">About me</h2>
-          </header>
-
-          <section class="about-text">
-            <p>
-              I speak fluent .NET-ese – I'm basically a developer in the cosmic
-              coding universe, where my preferred language is C# and my favorite
-              constellation is Visual Studio, VS Code and Rider!
-            </p>
-
-            <p>
-              I lead a team of .NET and Flutter developers, building scalable backends and seamless, 
-              pixel-perfect UIs. With .NET, we deliver secure, high-performance APIs and enterprise solutions; 
-              with Flutter, we craft cross-platform apps that bring ideas to life. We believe in clean architecture, 
-              test-driven development, and turning complex challenges into elegant, 
-              maintainable code. Bugs don’t intimidate us — they become opportunities to learn, laugh, and level up.
-            </p>
-
-            <h3 class="h4">🧘 Mantra</h3>
-            <p>
-              Hakuna Matata: The programmer's mantra for a bug-free life. No
-              worries about compile errors, no fretting over deadlines – just
-              worry-free coding in the digital jungle. Hakuna Matata, where
-              semicolons and curly braces peacefully coexist, and every error
-              message is just a passing storm. Embrace the code, feel the flow,
-              and remember, in programming, it means no errors for the rest of
-              your coding days!
-            </p>
-          </section>
-
-          <!-- Work Description -->
-
-          <section class="service">
-            <h3 class="h3 service-title">What I Do</h3>
-
-            <ul class="service-list">
-              <li class="service-item">
-                <div class="service-icon-box">
-                  <i class="fa-solid fa-server fa-2x fa-dotnet"></i>
-                </div>
-
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">.NET</h4>
-                  <ul class="service-item-text fa-bullet-list">
-                    <li>
-                      Crafting digital masterpieces in the .NET realm
-                    </li>
-                    <li>
-                      <i class="fa-solid fa-lock fa-bullet fa-green"></i>
-                      <span>Designed a <strong>OAuth 2.0</strong> and <strong>OpenID Connect</strong>-based authentication and authorization system for Birdigo, 
-                        enabling seamless SSO, JWT-based access control, and smooth integration with external identity providers.</span>
-                    </li>
-                    <li>
-                      <i class="fa-solid fa-bolt fa-bullet fa-orange"></i>
-                      <span>Designed a <strong>highly available, low-latency webhook system</strong> (because we don’t leave events behind)</span>
-                    </li>
-                    <li>
-                      <i class="fa-solid fa-cloud fa-bullet fa-blue"></i>
-                      <span>Engineered the <strong>Birdigo Form Embed</strong>, a globally distributed lead collection form powered by a CDN for lightning-fast performance</span>
-                    </li>
-                    <li>
-                      <i class="fa-solid fa-comments fa-bullet fa-purple"></i>
-                      <span>Brought conversations to life with <strong>RTM (Real-Time Messaging)</strong> across Birdigo’s app and web portal</span>
-                    </li>
-                    <li>
-                      Every project reflects my passion for scalable, high-performance architectures, and I'm always looking for ways to improvise it!
-                    </li>
-                  </ul>
-                </div>
-              </li>
-
-              <li class="service-item">
-                <div class="service-icon-box">
-                  <i class="fa-brands fa-flutter fa-2x"></i>
-                </div>
-
-                <div class="service-content-box">
-                  <h4 class="h4 service-item-title">Flutter</h4>
-
-                  <p class="service-item-text fa-bullet-list">
-                    As the lead of a talented team of Flutter developers, 
-                    I guide the creation of mobile applications. 
-                  </p>
-                  <p class="service-item-text fa-bullet-list">
-                    Our expertise in Flutter allows us to turn complex ideas into user-friendly interfaces. 
-                    We approach challenges with a sense of humor, turning obstacles into opportunities for innovation.
-                  </p>
-                </div>
-              </li>
-            </ul>
-          </section>
-        </article>
-
-        <!-- Resume  -->
-
-        <article class="resume" data-page="resume">
-          <header>
-            <h2 class="h2 article-title">Resume</h2>
-          </header>
-
-          <!-- Experience -->
-          <section class="timeline">
-            <div class="title-wrapper">
-              <div class="icon-box">
-                <i class="fa-solid fa-laptop"></i>
-              </div>
-
-              <h3 class="h3">Experience</h3>
-            </div>
-
-            <ol class="timeline-list">
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">Senior Product Engineer & Team Lead</h4>
-                <span>DeltaX</span>
-                <span>2022 — Present</span>
-
-                <p class="timeline-bullets">
-                  Leading a team of .NET and Flutter developers to design and deliver scalable, 
-                  high-performance applications for Birdigo. Key contributions include -
-                </p>
-
-                <ul class="timeline-bullets fa-bullet-list">
-                  <li>
-                    <i class="fa-solid fa-circle fa-bullet fa-green"></i>
-                    <span>Designed a secure <strong>OAuth 2.0</strong> and <strong>OpenID Connect</strong>-based authentication and authorization app, enabling seamless SSO and token-based access control.</span>
-                  </li>
-                  <li>
-                    <i class="fa-solid fa-circle fa-bullet fa-orange"></i>
-                    <span>Engineered a <strong>highly available webhook system</strong> to ensure no events are left behind.</span>
-                  </li>
-                  <li>
-                    <i class="fa-solid fa-circle fa-bullet fa-blue"></i>
-                    <span>Developed the <strong>Birdigo Form Embed</strong>, a globally distributed lead collection form powered by CDN for lightning-fast performance.</span>
-                  </li>
-                  <li>
-                    <i class="fa-solid fa-circle fa-bullet fa-purple"></i>
-                    <span>Implemented <strong>Real-Time Messaging (RTM)</strong> across Birdigo’s app and web portal, enhancing user engagement and communication.</span>
-                  </li>
-                </ul>
-              </li>
-
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">Product Engineer</h4>
-                <span>DeltaX</span>
-                <span>2018 🎓 — 2022</span>
-
-                <ul class="timeline-bullets fa-bullet-list">
-                  <li>
-                    <i class="fa-solid fa-circle fa-bullet fa-green"></i>
-                    <span>Developed and enhanced the DX Reporting Platform, integrated third-party channels, and contributed to Birdigo’s core features.</span>
-                  </li>
-                  <li>
-                    <i class="fa-solid fa-circle fa-bullet fa-orange"></i>
-                    <span>Built and mentored a team to deliver Birdigo REST APIs, web portal, and cross-platform mobile app for clients including Nokia, HP India, Vivo, and L'Oréal.</span>
-                  </li>
-                  <li>
-                    <i class="fa-solid fa-circle fa-bullet fa-blue"></i>
-                    <span>Engineered .NET Core services for seamless data sync with platforms like Facebook, Google Ads, DV360, and Bing.</span>
-                  </li>
-                  <li>
-                    <i class="fa-solid fa-circle fa-bullet fa-purple"></i>
-                    <span>Collaborated with stakeholders to define requirements and translate business needs into robust technical solutions.</span>
-                  </li>
-                </ul>
-              </li>
-            </ol>
-          </section>
-
-          <!-- Education -->
-          <section class="timeline">
-            <div class="title-wrapper">
-              <div class="icon-box">
-                <i class="fa-solid fa-book"></i>
-              </div>
-
-              <h3 class="h3">Education</h3>
-            </div>
-
-            <ol class="timeline-list">
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">BML Munjal University</h4>
-                <span>2014 — 2018 🎓</span>
-
-                <p class="timeline-text timeline-bullets">
-                  I completed the epic quest known as 'Graduation,' a four-year
-                  marathon.
-                </p>
-              </li>
-
-              <li class="timeline-item">
-                <h4 class="h4 timeline-item-title">Red Rose School</h4>
-                <span>👶 — 2014</span>
-
-                <p class="timeline-text timeline-bullets">
-                  The rollercoaster ride of knowledge.
-                </p>
-              </li>
-            </ol>
-          </section>
-        </article>
-
-        <!-- Blog -->
-
-        <article class="blog" data-page="blog">
-          <header>
-            <h2 class="h2 article-title">Blog</h2>
-          </header>
-
-          <section class="blog-posts">
-            <ul class="blog-posts-list">
-            <!-- DeltaX Articles -->
-            <li class="blog-post-item">
-              <a href="https://engineering.deltax.com/articles/2024-11/HybridCache" target="_blank" rel="noopener noreferrer">
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">programming</p>
-                    <span class="dot"></span>
-                    <time datetime="2024-11-07">Nov 7, 2024</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">
-                    Boosting LeadX API Performance with Hybrid Caching – Up-to 17% Latency Reduction
-                  </h3>
-                  <p class="blog-text">
-                    Implemented hybrid caching combining in-memory and Redis layers to reduce LeadX API response times by around 17%, balancing speed, resilience, and reduced database load.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="https://engineering.deltax.com/articles/2023-03/httpclientfactory" target="_blank" rel="noopener noreferrer">
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">programming</p>
-                    <span class="dot"></span>
-                    <time datetime="2023-03-27">Mar 27, 2023</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">
-                    Introduction to HttpClientFactory
-                  </h3>
-                  <p class="blog-text">
-                    Explored how `HttpClientFactory` in .NET Core improves HTTP communication by managing HttpClient lifecycles, avoiding socket exhaustion, enabling custom configurations, and supporting typed clients.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="https://engineering.deltax.com/articles/2022-09/system-commandline" target="_blank" rel="noopener noreferrer">
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">programming</p>
-                    <span class="dot"></span>
-                    <time datetime="2022-09-08">Sep 8, 2022</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">
-                    Provide System.CommandLine Makeover to Your CLI
-                  </h3>
-                  <p class="blog-text">
-                    Modernized console apps using Microsoft’s `System.CommandLine` library to handle input parsing, help text generation, and POSIX/Windows conventions—streamlining CLI development.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <!-- Legacy Posts -->
-            <li class="blog-post-item">
-              <a href="https://engineering.deltax.com/articles/2019-07/state-of-wsl-and-docker" target="_blank" rel="noopener noreferrer">
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">technology</p>
-                    <span class="dot"></span>
-                    <time datetime="2019-07-17">Jul 17, 2019</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">
-                    State of WSL and Docker in 2019
-                  </h3>
-                  <p class="blog-text">
-                    Evaluated the evolving synergy between WSL and Docker—highlighting integration improvements, workflow enhancements, and developer experience in mid-2019.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="https://engineering.deltax.com/articles/2018-09/api-versioning-with-dotnet-core" target="_blank" rel="noopener noreferrer">
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">programming</p>
-                    <span class="dot"></span>
-                    <time datetime="2018-09-22">Sep 22, 2018</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">
-                    API Versioning with ASP.NET Core
-                  </h3>
-                  <p class="blog-text">
-                    Offered best practices for versioning APIs in ASP.NET Core to maintain backward compatibility and smooth evolution of endpoints.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="https://medium.com/beginners-guide-to-mobile-web-development/introduction-to-pwa-in-asp-net-core-application-da96c7cc4918" target="_blank" rel="noopener noreferrer">
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">programming</p>
-                    <span class="dot"></span>
-                    <time datetime="2018-05">May 2018</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">
-                    Introduction to PWA in ASP.NET Core Application
-                  </h3>
-                  <p class="blog-text">
-                    Guided on transforming ASP.NET Core applications into Progressive Web Apps (PWAs) with support for offline usage, push notifications, and improved mobile experience.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="https://medium.com/@ashwinigupta/how-to-migrate-from-bootstrap-3-template-to-4-in-asp-net-core-application-7da01a1acf99" target="_blank" rel="noopener noreferrer">
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">programming</p>
-                    <span class="dot"></span>
-                    <time datetime="2018-03">Mar 2018</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">
-                    ASP.NET Core and Bootstrap 4
-                  </h3>
-                  <p class="blog-text">
-                    Walked through migrating an ASP.NET Core app from Bootstrap 3 to 4, covering changes in layout, grid system, and updated utility classes.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-            <li class="blog-post-item">
-              <a href="https://www.linkedin.com/pulse/new-era-3d-printing-ashwini-gupta/" target="_blank" rel="noopener noreferrer">
-                <div class="blog-content">
-                  <div class="blog-meta">
-                    <p class="blog-category">technology</p>
-                    <span class="dot"></span>
-                    <time datetime="2016-03">Mar 2016</time>
-                  </div>
-                  <h3 class="h3 blog-item-title">
-                    New Era Of 3D Printing!
-                  </h3>
-                  <p class="blog-text">
-                    Explored the transformative impact of 3D printing technology—its applications, innovation potential, and its future in manufacturing and design.
-                  </p>
-                </div>
-              </a>
-            </li>
-
-          </ul>
-          </section>
-        </article>
-      </div>
-    </main>
-
-    <script src="./assets/js/script.js"></script>
-  </body>
-</html>
-          </ul>
-          </section>
-        </article>
-      </div>
-    </main>
-
-    <script src="./assets/js/script.js"></script>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <script src="./assets/js/chat.js"></script>
   </body>
 </html>
