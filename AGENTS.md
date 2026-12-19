@@ -39,11 +39,11 @@ If something is missing, leave that section out rather than filling it with plau
 | What | Where |
 | --- | --- |
 | Name used in the tab title and `/copy`, and the assistant avatar path | `SITE` constant at the top of `assets/js/chat.js` |
-| `<title>` and meta description | `<head>` of `index.html` |
+| `<title>`, meta description and the link-preview tags (`og:title`, `og:description`, `og:image`, which needs the full `https://` URL of the photo on the new domain) | `<head>` of `index.html` |
 | Name, role, avatar, social links | `.sb-profile` block in `index.html` (4 links: GitHub, LinkedIn, X, email) |
 | Footer link to the content folder | `.fineprint` block in `index.html` (the `href` points to the owner's repo) |
 | Favicon | `<link rel="icon">` in `index.html` |
-| Photo | `assets/images/ag_avatar.png` is referenced from `SITE.avatar` in `chat.js`, twice in `index.html` (favicon, profile card) and in `content/panel/snapshot.md`. Either overwrite that file or rename it and update every reference (`grep -rn ag_avatar .`) |
+| Photo | `assets/images/ag_avatar.png` is referenced from `SITE.avatar` in `chat.js`, twice in `index.html` (favicon, profile card) and in `content/panel/snapshot.md`. Either overwrite that file (a 256px square is plenty, keep it small) or rename it and update every reference (`grep -rn ag_avatar .`) |
 | Custom domain | `CNAME`. Delete the file if the user has no custom domain |
 | Accent colour | `--accent`, `--accent-soft`, `--accent-ink` in both `:root` and `:root[data-theme="dark"]` in `assets/css/chat.css` |
 
@@ -55,12 +55,7 @@ If something is missing, leave that section out rather than filling it with plau
 - Every answer should end with a `### Follow-ups` list so visitors are never at a dead end (2 to 4 items; mix same-chat and cross-chat).
 - The opening message of each chat needs follow-ups too.
 
-### 4. Remove leftovers
-
-`assets/css/style.css`, `assets/js/script.js`, `assets/images/icon-*.svg` and `assets/images/logo.svg` belong to the
-old template and are unused. Delete them. Do not delete anything else without asking.
-
-### 5. Verify (required)
+### 4. Verify (required)
 
 1. `node scripts/check-content.mjs` must report `0 error(s)`. Read the warnings.
 2. Search for leftovers of the previous owner: `grep -rniE "<old name>|<old company>|<old domain>|<old handle>" . --exclude-dir=.git`. There should be no matches (git history is fine).

@@ -121,8 +121,8 @@ Open <http://localhost:8000>.
 
 If you would rather do it yourself, work through this list:
 
-1. **Your name.** `SITE` at the top of `assets/js/chat.js` (name and photo path), and the name, role and `<title>`/description in `index.html`.
-2. **Your photo.** Overwrite `assets/images/ag_avatar.png` with your own square image (400px or more is plenty). If you use a different filename, update every reference: `grep -rn ag_avatar .` (it appears in `SITE` in `chat.js`, twice in `index.html`, and in `content/panel/snapshot.md`).
+1. **Your name.** `SITE` at the top of `assets/js/chat.js` (name and photo path), and the name, role, `<title>`, description and link-preview tags (`og:title`, `og:description`, `og:image` with your full site URL) in `index.html`.
+2. **Your photo.** Overwrite `assets/images/ag_avatar.png` with your own square image. It is shown at 60px, so 256px is plenty and keeps the file small. If you use a different filename, update every reference: `grep -rn ag_avatar .` (it appears in `SITE` in `chat.js`, twice in `index.html`, and in `content/panel/snapshot.md`).
 3. **Your links.** The four icons in the profile card in `index.html` (GitHub, LinkedIn, X, email).
 4. **Your footer.** The "Every answer is a README in /content" link in `index.html` points at this repo. Change it to yours.
 5. **Your chats.** Edit or replace the folders in `content/`. See [Writing content](#writing-content).
@@ -276,9 +276,6 @@ AGENTS.md                instructions for AI coding agents
 CNAME                    custom domain (delete if unused)
 .nojekyll                keep this: stops GitHub Pages from rewriting the markdown files
 ```
-
-`assets/css/style.css`, `assets/js/script.js` and the `icon-*.svg` / `logo.svg` files are left over from the
-original template and are no longer used. You can delete them.
 
 ## Troubleshooting
 
