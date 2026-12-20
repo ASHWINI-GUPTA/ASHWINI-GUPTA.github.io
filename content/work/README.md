@@ -5,7 +5,7 @@ icon: fa-solid fa-code
 
 # What I do
 
-Two main worlds: **.NET** for the backend and **Flutter** for the apps. Pick one.
+Two main worlds: **.NET** for the backend and **Flutter** for the apps. Pick one 👇
 
 ### Follow-ups
 
@@ -30,6 +30,7 @@ Every project reflects my passion for scalable, high-performance architectures, 
 ### Follow-ups
 
 - [Tell me more about the auth system](#auth)
+- [What does your stack look like?](experience#stack)
 - [The Flutter side](#flutter)
 - [Show me the writing](blog)
 
@@ -66,10 +67,10 @@ Our Flutter expertise lets us turn complex ideas into user-friendly interfaces. 
 
 <!-- thinking: Distilling principles -->
 
-- **Clean architecture** over clever shortcuts
-- **Test-driven development** where it counts
-- **Performance as a feature**: CDNs, caching, low-latency design
-- **Bugs are lessons**: they don't intimidate us, they become chances to learn, laugh and level up
+- 🧱 **Clean architecture** over clever shortcuts
+- 🧪 **Test-driven development** where it counts
+- ⚡ **Performance as a feature**: CDNs, caching, low-latency design
+- 🐞 **Bugs are lessons**: they don't intimidate us, they become chances to learn, laugh and level up
 
 ### Follow-ups
 

@@ -5,7 +5,7 @@ icon: fa-regular fa-envelope
 
 # Contact
 
-Happy to chat about .NET, Flutter, architecture, or a good bug story. Here's where to find me.
+Happy to chat about .NET, Flutter, architecture, or a good bug story 🐛. Here's where to find me.
 
 ### Follow-ups
 
@@ -17,7 +17,7 @@ Happy to chat about .NET, Flutter, architecture, or a good bug story. Here's whe
 
 <!-- thinking: Looking up contact details -->
 
-The best way to reach me is **[ashwini@fnlsg.in](mailto:ashwini@fnlsg.in)**.
+📧 The best way to reach me is **[ashwini@fnlsg.in](mailto:ashwini@fnlsg.in)**.
 
 ### Follow-ups
 
@@ -28,9 +28,9 @@ The best way to reach me is **[ashwini@fnlsg.in](mailto:ashwini@fnlsg.in)**.
 
 <!-- thinking: Collecting profiles -->
 
-- **GitHub:** [ASHWINI-GUPTA](https://github.com/ASHWINI-GUPTA)
-- **LinkedIn:** [ashwinigupta4455](https://www.linkedin.com/in/ashwinigupta4455/)
-- **X / Twitter:** [@fnlsg](https://twitter.com/fnlsg)
+- 🐙 **GitHub:** [ASHWINI-GUPTA](https://github.com/ASHWINI-GUPTA)
+- 💼 **LinkedIn:** [ashwinigupta4455](https://www.linkedin.com/in/ashwinigupta4455/)
+- 🐦 **X / Twitter:** [@fnlsg](https://twitter.com/fnlsg)
 
 ### Follow-ups
 

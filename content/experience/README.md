@@ -7,7 +7,7 @@ icon: fa-solid fa-laptop
 
 I've spent my whole career at **DeltaX**, growing from Product Engineer to Senior Software Engineer / Technical Lead. I lead **Birdigo**, a CRM platform, and I am also involved in **DeltaX One Messaging**, a separate business messaging product.
 
-Where would you like to start?
+Where would you like to start? 🚀
 
 ### Follow-ups
 
@@ -24,10 +24,10 @@ Where would you like to start?
 
 I lead a team of .NET and Flutter developers to design and deliver scalable, high-performance applications for Birdigo. Lately my work spans infrastructure, reliability, messaging and AI. Key contributions:
 
-- Designed a secure **OAuth 2.0** and **OpenID Connect** authentication and authorization app, enabling seamless SSO and token-based access control.
-- Engineered a **highly available webhook system** so no events are left behind.
-- Developed the **Birdigo Form Embed**, a globally distributed lead collection form powered by a CDN for lightning-fast performance.
-- Implemented **Real-Time Messaging (RTM)** across Birdigo's app and web portal, improving engagement and communication.
+- 🔐 Designed a secure **OAuth 2.0** and **OpenID Connect** authentication and authorization app, enabling seamless SSO and token-based access control.
+- ⚡ Engineered a **highly available webhook system** so no events are left behind.
+- ☁️ Developed the **Birdigo Form Embed**, a globally distributed lead collection form powered by a CDN for lightning-fast performance.
+- 💬 Implemented **Real-Time Messaging (RTM)** across Birdigo's app and web portal, improving engagement and communication.
 
 ### Follow-ups
 
@@ -42,8 +42,8 @@ I lead a team of .NET and Flutter developers to design and deliver scalable, hig
 
 Two separate products at DeltaX:
 
-- **[Birdigo](https://birdigo.com)**: a CRM platform. I lead it.
-- **[DeltaX One Messaging](https://messaging.deltax.one)**: a business messaging app, unrelated to Birdigo. I am involved as its product manager.
+- 📇 **[Birdigo](https://birdigo.com)**: a CRM platform. I lead it.
+- 💬 **[DeltaX One Messaging](https://messaging.deltax.one)**: a business messaging app, unrelated to Birdigo. I am involved as its product manager.
 
 ### Follow-ups
 
@@ -57,12 +57,12 @@ Two separate products at DeltaX:
 
 A lot of my recent work is about making Birdigo reliable and fast.
 
-- **Kubernetes migration**: moved Birdigo's services to Kubernetes. Containerised the applications, set up Jenkins deployment pipelines, and built control-plane and worker nodes for high availability.
-- **Fewer failures spreading**: found places where services depended too heavily on each other, and moved background operations to **RabbitMQ** queues so a temporary database or service failure no longer takes down the whole application.
-- **RabbitMQ on Kubernetes**: set it up and worked on clustering, to improve message-processing availability and avoid relying on a single broker.
-- **Redis to DragonflyDB**: evaluated alternatives to Redis for better high availability, tested DragonflyDB, and started migrating existing applications with minimal code changes.
-- **Centralised logging**: set up Elasticsearch and Kibana to bring logs from every service into one place, plus reusable .NET packages so logging is consistent and easier to investigate.
-- **Telephony performance**: spotted network delays between services hosted in Germany and telephony infrastructure in India. Moving the critical telephony services closer to the Indian infrastructure improved response times and the customer experience.
+- ☸️ **Kubernetes migration**: moved Birdigo fully onto Kubernetes. Containerised the applications, set up Jenkins deployment pipelines, and built control-plane and worker nodes for high availability. It now runs as two clusters, on Hetzner Cloud and Akamai India, with some critical workloads on Azure.
+- 🛡️ **Fewer failures spreading**: found places where services depended too heavily on each other, and moved background operations to **RabbitMQ** queues so a temporary database or service failure no longer takes down the whole application.
+- 🐇 **RabbitMQ on Kubernetes**: set it up and worked on clustering, to improve message-processing availability and avoid relying on a single broker.
+- 🐉 **Redis to DragonflyDB**: evaluated alternatives to Redis for better high availability, tested DragonflyDB, and started migrating existing applications with minimal code changes.
+- 🔍 **Centralised logging**: set up Elasticsearch and Kibana to bring logs from every service into one place, plus reusable .NET packages so logging is consistent and easier to investigate.
+- 📞 **Telephony performance**: spotted network delays between services hosted in Germany and telephony infrastructure in India. Moving the critical telephony services closer to the Indian infrastructure improved response times and the customer experience.
 
 ### Follow-ups
 
@@ -74,9 +74,9 @@ A lot of my recent work is about making Birdigo reliable and fast.
 
 <!-- thinking: Reading experience/README.md | Separating experiments from shipped work -->
 
-- **Chat and voice bots**: working on making them easier to build and deploy. I have explored **Gemini Live** for real-time voice conversations, including triage agents and ways to improve response quality while keeping AI costs under control.
-- **Running models**: experimented with language models using **Ollama** and **vLLM** on GPU infrastructure.
-- **Caching for conversations**: designed a caching approach on **DragonflyDB** for a .NET conversation engine, to reduce repeated AI requests and avoid reprocessing the whole conversation history every time.
+- 🎙️ **Chat and voice bots**: working on making them easier to build and deploy. I have explored **Gemini Live** for real-time voice conversations, including triage agents and ways to improve response quality while keeping AI costs under control.
+- 🧠 **Running models**: experimented with language models using **Ollama** and **vLLM** on GPU infrastructure.
+- 🗃️ **Caching for conversations**: designed a caching approach on **DragonflyDB** for a .NET conversation engine, to reduce repeated AI requests and avoid reprocessing the whole conversation history every time.
 
 ### Follow-ups
 
@@ -90,17 +90,20 @@ A lot of my recent work is about making Birdigo reliable and fast.
 
 **[Birdigo](https://birdigo.com)** is a CRM platform, in the same space as Salesforce. I lead it. What makes it different is the conversations: you can reach customers from Birdigo, and customers can also reach a brand on its own pages, with the conversation landing in Birdigo for agents to pick up.
 
-- **Channels**: WhatsApp, Instagram, Facebook Messenger and email
-- **Lead collection**: integrations with Facebook and other sources, plus the **Birdigo Form Embed**. Drop it on your website, or use the embed tags to send leads to the platform
-- **Sales workflow**: manage leads and opportunities, appointments, outreach and calling in one place
-- **Calling**: VoIP calling is new, running on our own telephony provider (the kind of service Exotel offers)
-- **Real-time chat**: conversations update live through a **SignalR** server
-- **Multi-tenant** by design
+- 📲 **Channels**: WhatsApp, Instagram, Facebook Messenger and email
+- 🎯 **Lead collection**: integrations with Facebook and other sources, plus the **Birdigo Form Embed**. Drop it on your website, or use the embed tags to send leads to the platform
+- 📅 **Sales workflow**: manage leads and opportunities, appointments, outreach and calling in one place
+- 📞 **Calling**: VoIP calling is new, running on our own telephony provider (the kind of service Exotel offers)
+- ⚡ **Real-time chat**: conversations update live through a **SignalR** server
+- 🏢 **Multi-tenant** by design
+- 🛠️ **Built with**: .NET 10 backend, Vue web portal, Flutter apps for iOS and Android
+- ☁️ **Hosting**: Kubernetes on Hetzner Cloud and Akamai India, some critical workloads on Azure, and geo redundancy for webhooks and the embed
 
 ### Follow-ups
 
 - [What is DeltaX One Messaging?](#messaging)
 - [Tell me about the infrastructure work](#infra)
+- [What does your stack look like?](#stack)
 - [Tell me about the auth system](work#auth)
 
 ## What is DeltaX One Messaging? {#messaging}
@@ -109,18 +112,43 @@ A lot of my recent work is about making Birdigo reliable and fast.
 
 **[DeltaX One Messaging](https://messaging.deltax.one)** is a separate DeltaX product, unrelated to Birdigo. It is a **business messaging application** for Web, Desktop, Mac, iOS and Android, and I am involved as its product manager.
 
-- One-to-one and group chats
-- Threads and mentions
-- Do Not Disturb
-- Media sharing
-- Voice and video calls, over our own telephony provider
-- **Multi-tenant** by design
+- 💬 One-to-one and group chats
+- 🧵 Threads and mentions
+- 🔕 Do Not Disturb
+- 🖼️ Media sharing
+- 🎥 Voice and video calls, over our own telephony provider
+- 🏢 **Multi-tenant** by design
+- 🛠️ **Built with**: .NET backend, Vue web on Kubernetes, Electron for Windows and Mac, Flutter for native apps
 
 ### Follow-ups
 
-- [What is Birdigo?](#birdigo)
+- [What does your stack look like?](#stack)
 - [What's your Flutter experience?](work#flutter)
 - [What AI and LLM work have you done?](#ai)
+
+## What does your stack look like? {#stack}
+
+<!-- thinking: Reading experience/README.md | Splitting by product | Checking hosting and clients -->
+
+🧱 Backend is **.NET heavy**, and the whole stack runs on **.NET 10**. The front ends differ by product.
+
+**Birdigo** 📇
+- **Web portal**: Vue
+- **iOS and Android apps**: Flutter
+- **Hosting**: fully on Kubernetes, as two clusters: one on **Hetzner Cloud** and one on **Akamai India**. Some critical workloads also run on **Azure**
+- **Geo redundancy** for critical services such as webhooks and the form embed
+
+**DeltaX One Messaging** 💬
+- **Web**: Vue, hosted on Kubernetes
+- **Desktop (Windows and Mac)**: Electron
+- **Native apps**: Flutter
+- **Backend**: .NET
+
+### Follow-ups
+
+- [Tell me about the infrastructure work](#infra)
+- [What is Birdigo?](#birdigo)
+- [What is DeltaX One Messaging?](#messaging)
 
 ## How did it start? {#begin}
 
@@ -147,13 +175,13 @@ Joined straight out of university and got to build a lot:
 
 A few I'm proud of:
 
-1. **Auth platform** on OAuth 2.0 and OpenID Connect, with SSO and JWT access control.
-2. **Webhook system** designed for high availability and low latency.
-3. **Birdigo Form Embed**, a CDN-backed, globally distributed lead form.
-4. **RTM** (real-time messaging) across app and web.
-5. **Hybrid caching** for the LeadX API, around **17% lower latency**.
-6. **Kubernetes migration** of Birdigo's services, with RabbitMQ queues so one failure no longer cascades.
-7. **Telephony latency fix**: critical services moved closer to the infrastructure in India.
+1. 🔐 **Auth platform** on OAuth 2.0 and OpenID Connect, with SSO and JWT access control.
+2. ⚡ **Webhook system** designed for high availability and low latency.
+3. ☁️ **Birdigo Form Embed**, a CDN-backed, globally distributed lead form.
+4. 💬 **RTM** (real-time messaging) across app and web.
+5. 🚀 **Hybrid caching** for the LeadX API, around **17% lower latency**.
+6. ☸️ **Kubernetes migration** of Birdigo's services, with RabbitMQ queues so one failure no longer cascades.
+7. 📞 **Telephony latency fix**: critical services moved closer to the infrastructure in India.
 
 ### Follow-ups
 
@@ -165,7 +193,7 @@ A few I'm proud of:
 
 <!-- thinking: Checking project history -->
 
-On Birdigo, my team delivered the REST APIs, web portal and mobile app for clients including **Nokia**, **HP India**, **Vivo** and **L'Oréal**.
+🏢 On Birdigo, my team delivered the REST APIs, web portal and mobile app for clients including **Nokia**, **HP India**, **Vivo** and **L'Oréal**.
 
 ### Follow-ups
 

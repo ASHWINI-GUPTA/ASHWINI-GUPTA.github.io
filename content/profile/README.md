@@ -17,7 +17,7 @@ icon: fa-regular fa-user
     "thinking" steps shown before the answer (see any section below).
 -->
 
-Hey, I'm **Ashwini** 👋 Senior Software Engineer from Bhopal, India. I lead a team of **.NET** and **Flutter** developers and build things that are meant to scale.
+Hey, I'm **Ashwini** 👋 Senior Software Engineer from Bhopal, India. I lead a team of **.NET** and **Flutter** developers and build things that are meant to scale 🚀.
 
 This is a chat, not a page: pick a question below and I'll answer it.
 
@@ -32,7 +32,7 @@ This is a chat, not a page: pick a question below and I'll answer it.
 
 <!-- thinking: Reading profile | Picking the short version -->
 
-I speak fluent **.NET-ese**. I'm basically a developer in the cosmic coding universe, where my preferred language is **C#** and my favorite constellations are **Visual Studio**, **VS Code** and **Rider**.
+I speak fluent **.NET-ese** 💜. I'm basically a developer in the cosmic coding universe, where my preferred language is **C#** and my favorite constellations are **Visual Studio**, **VS Code** and **Rider**.
 
 I lead a team building scalable backends and pixel-perfect UIs. With .NET we deliver secure, high-performance APIs and enterprise solutions. With Flutter we craft cross-platform apps. We believe in clean architecture, test-driven development, and turning complex challenges into elegant, maintainable code.
 
@@ -49,11 +49,11 @@ I lead a team building scalable backends and pixel-perfect UIs. With .NET we del
 
 The short list:
 
-- **Backend:** C#, ASP.NET Core, .NET services, REST APIs
-- **Auth & security:** OAuth 2.0, OpenID Connect, JWT, SSO
-- **Mobile & UI:** Flutter, cross-platform apps
-- **Infra patterns:** CDN-delivered embeds, webhooks, hybrid caching (in-memory + Redis), real-time messaging
-- **Tooling:** Visual Studio, VS Code, Rider, Docker, WSL
+- 🧱 **Backend:** C#, ASP.NET Core, .NET services, REST APIs
+- 🔐 **Auth & security:** OAuth 2.0, OpenID Connect, JWT, SSO
+- 📱 **Mobile & UI:** Flutter, cross-platform apps
+- 🏗️ **Infra patterns:** CDN-delivered embeds, webhooks, hybrid caching (in-memory + Redis), real-time messaging
+- 🧰 **Tooling:** Visual Studio, VS Code, Rider, Docker, WSL
 
 ### Follow-ups
 

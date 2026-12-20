@@ -17,19 +17,20 @@ Leading **[Birdigo](https://birdigo.com)**, a CRM platform, with a team of **.NE
 
 ### Good at
 
-- Scalable .NET backends and APIs
-- Auth: **OAuth 2.0**, **OpenID Connect**, SSO
-- Event delivery: highly available **webhooks**
-- Caching and performance: hybrid in-memory + Redis
-- Cross-platform apps with **Flutter**
-- Infrastructure: **Kubernetes**, **RabbitMQ**, **DragonflyDB**
-- AI: chat and voice bots, **Ollama**, **vLLM**, **Gemini Live**
+- 🧱 Scalable .NET backends and APIs
+- 🔐 Auth: **OAuth 2.0**, **OpenID Connect**, SSO
+- 📨 Event delivery: highly available **webhooks**
+- ⚡ Caching and performance: hybrid in-memory + Redis
+- 📱 Cross-platform apps with **Flutter**
+- 🛠️ Stack: **.NET 10**, **Vue**, **Flutter**, **Electron**
+- ☸️ Infrastructure: **Kubernetes**, **RabbitMQ**, **DragonflyDB**
+- 🤖 AI: chat and voice bots, **Ollama**, **vLLM**, **Gemini Live**
 
 ### Highlights
 
-- Around **17% lower latency** on the LeadX API through hybrid caching
-- Shipped the **Birdigo Form Embed**, a CDN-backed lead form
-- Added **real-time messaging** across app and web
+- 🚀 Around **17% lower latency** on the LeadX API through hybrid caching
+- ☁️ Shipped the **Birdigo Form Embed**, a CDN-backed lead form
+- 💬 Added **real-time messaging** across app and web
 
 ### Delivered for
 
