@@ -32,10 +32,6 @@ Leading **[Birdigo](https://birdigo.com)**, a CRM platform, with a team of **.NE
 - 🚀 Around **17% lower latency** on the LeadX API through hybrid caching
 - ☁️ Shipped the **Birdigo Form Embed**, a CDN-backed lead form
 - 💬 Added **real-time messaging** across app and web
-- ☸️ Moved Birdigo fully to **Kubernetes**: two clusters, geo redundancy for critical services
-
-### Delivered for
-
-Nokia · HP India · Vivo · L'Oréal
+- ☸️ Moved Birdigo fully to **Kubernetes**: our own cluster plus a managed one in India, geo redundancy and around **99% uptime**
 
 [Say hi →](chat:contact)

@@ -18,16 +18,24 @@ Where would you like to start? 🚀
 
 ## What do you do today? {#now}
 
-<!-- thinking: Reading experience/README.md | Finding the current role -->
+<!-- thinking: Reading experience/README.md | Finding the current role | Putting the recent work first -->
 
 **Senior Product Engineer / Technical Lead** · DeltaX · 2022 to present
 
-I lead a team of .NET and Flutter developers to design and deliver scalable, high-performance applications for Birdigo. Lately my work spans infrastructure, reliability, messaging and AI. Key contributions:
+I lead a team of .NET and Flutter developers to design and deliver scalable, high-performance applications for Birdigo. Recent work:
 
-- 🔐 Designed a secure **OAuth 2.0** and **OpenID Connect** authentication and authorization app, enabling seamless SSO and token-based access control.
-- ⚡ Engineered a **highly available webhook system** so no events are left behind.
-- ☁️ Developed the **Birdigo Form Embed**, a globally distributed lead collection form powered by a CDN for lightning-fast performance.
-- 💬 Implemented **Real-Time Messaging (RTM)** across Birdigo's app and web portal, improving engagement and communication.
+- ☸️ Moved Birdigo fully onto **Kubernetes**: our own cluster on Hetzner Cloud, a managed cluster on Akamai India, geo redundancy for critical services and around **99% uptime**.
+- 🐇 Made the platform more resilient with **RabbitMQ** queues, **DragonflyDB** and centralised logging.
+- 📞 Launched **VoIP calling** in Birdigo, running on our own telephony provider.
+- 🤖 Lead the **chat and voice bot platform** (OpenAI and Gemini Live), and the AI insights, actions and suggestions in Birdigo that run on open-source models on RunPod.
+- 💬 Involved in **DeltaX One Messaging**, a business messaging app for web, desktop, iOS and Android.
+
+And the foundations I built along the way:
+
+- 🔐 A secure **OAuth 2.0** and **OpenID Connect** authentication and authorization app, with SSO and token-based access control.
+- ⚡ A **highly available webhook system**, so no events are left behind.
+- ☁️ The **Birdigo Form Embed**, a globally distributed lead collection form powered by a CDN.
+- 💬 **Real-Time Messaging (RTM)** across Birdigo's app and web portal.
 
 ### Follow-ups
 
@@ -57,7 +65,7 @@ Two separate products at DeltaX:
 
 A lot of my recent work is about making Birdigo reliable and fast.
 
-- ☸️ **Kubernetes migration**: moved Birdigo fully onto Kubernetes. Containerised the applications, set up Jenkins deployment pipelines, and built control-plane and worker nodes for high availability. It now runs as two clusters, on Hetzner Cloud and Akamai India, with some critical workloads on Azure.
+- ☸️ **Kubernetes migration**: moved Birdigo fully onto Kubernetes. Containerised the applications, set up Jenkins deployment pipelines, and built control-plane and worker nodes for high availability. It runs on our own cluster on Hetzner Cloud and a managed Kubernetes instance on Akamai India, with some critical workloads on Azure, and around 99% uptime.
 - 🛡️ **Fewer failures spreading**: found places where services depended too heavily on each other, and moved background operations to **RabbitMQ** queues so a temporary database or service failure no longer takes down the whole application.
 - 🐇 **RabbitMQ on Kubernetes**: set it up and worked on clustering, to improve message-processing availability and avoid relying on a single broker.
 - 🐉 **Redis to DragonflyDB**: evaluated alternatives to Redis for better high availability, tested DragonflyDB, and started migrating existing applications with minimal code changes.
@@ -77,10 +85,10 @@ A lot of my recent work is about making Birdigo reliable and fast.
 
 AI shows up in a few places across the platform 🤖
 
+- 🛠️ **Bot platform**: I lead the development of our chat and voice bot platform, which is built in **.NET**. The goal is to make bots easier to build and deploy, improve response quality and keep AI costs under control.
 - 💬 **Conversational bots**: we use **OpenAI** models for our chat bot needs.
-- 🎙️ **Voice bots**: our voice bot platform runs on **Gemini Live** models for real-time conversations, including triage agents. I work on making bots easier to build and deploy, and on improving response quality while keeping AI costs under control.
+- 🎙️ **Voice bots**: our voice bot platform runs on **Gemini Live** models for real-time conversations, including triage agents.
 - 📇 **Birdigo insights**: AI insights, AI actions and AI suggestions in Birdigo are served by open-source models that we run ourselves with **vLLM** on **RunPod**.
-- 🗃️ **Caching for conversations**: designed a caching approach on **DragonflyDB** for a .NET conversation engine, to reduce repeated AI requests and avoid reprocessing the whole conversation history every time.
 
 ### Follow-ups
 
@@ -95,16 +103,16 @@ AI shows up in a few places across the platform 🤖
 
 **[Birdigo](https://birdigo.com)** is a CRM platform, in the same space as Salesforce. I lead it. What sets it apart is the **ecosystem of engagement** around the CRM: many ways to reach your customers, all in one place, behind a sleek UI that gets things done quickly.
 
-- 📲 **Conversational channels**: WhatsApp, Instagram, Facebook Messenger and email. Conversations go both ways: you reach out from Birdigo, and customers can reach a brand on its own pages, with the conversation landing in Birdigo for agents to pick up
+- 📲 **Conversation channels**: WhatsApp, Instagram, Facebook Messenger and email. Conversations go both ways: you reach out from Birdigo, and customers can reach a brand on its own pages, with the conversation landing in Birdigo for agents to pick up
+- ⚡ **Real-time chat**: conversations update live through a **SignalR** server
 - 📞 **Calling**: reach customers over a phone call, through **PSTN** or **VoIP**. VoIP is new, and runs on our own telephony provider (the kind of service Exotel offers)
 - ✨ **Sleek UI**: built to get things done quickly, on the web and on iOS and Android
 - 🎯 **Lead collection**: integrations with Facebook and other sources, plus the **Birdigo Form Embed**. Drop it on your website, or use the embed tags to send leads to the platform
 - 📅 **Sales workflow**: manage leads and opportunities, appointments, outreach and calling in one place
-- ⚡ **Real-time chat**: conversations update live through a **SignalR** server
 - 🤖 **AI**: lots of AI insights, actions and suggestions, powered by open-source models that we run ourselves with **vLLM** on **RunPod**
 - 🏢 **Multi-tenant** by design
 - 🛠️ **Built with**: .NET 10 backend, Vue web portal, Flutter apps for iOS and Android
-- ☁️ **Hosting**: Kubernetes on Hetzner Cloud and Akamai India, some critical workloads on Azure, and geo redundancy for webhooks and the embed
+- ☁️ **Hosting**: Kubernetes, with our own cluster on Hetzner Cloud and a managed instance on Akamai India, some critical workloads on Azure, geo redundancy for webhooks and the embed, and around 99% uptime
 
 ### Follow-ups
 
@@ -144,7 +152,7 @@ AI shows up in a few places across the platform 🤖
 **Birdigo** 📇
 - **Web portal**: Vue
 - **iOS and Android apps**: Flutter
-- **Hosting**: fully on Kubernetes, as two clusters: one on **Hetzner Cloud** and one on **Akamai India**. Some critical workloads also run on **Azure**
+- **Hosting**: fully on Kubernetes, as two clusters: our own on **Hetzner Cloud** and a managed instance on **Akamai India**. Some critical workloads also run on **Azure**, with around **99% uptime**
 - **Geo redundancy** for critical services such as webhooks and the form embed
 
 **DeltaX One Messaging** 💬
@@ -175,39 +183,33 @@ Joined straight out of university and got to build a lot:
 
 ### Follow-ups
 
-- [🏢 Which clients did you build for?](#clients)
+- [🏆 Biggest things you've shipped?](#shipped)
 - [🧑‍💻 What do you do today?](#now)
 - [🎓 Where did you study?](education)
 
 ## Biggest things you've shipped? {#shipped}
 
-<!-- thinking: Ranking by impact | Trimming to the highlights -->
+<!-- thinking: Ranking by impact | Putting the recent work first -->
 
-A few I'm proud of:
+A few I'm proud of, newest first:
 
-1. 🔐 **Auth platform** on OAuth 2.0 and OpenID Connect, with SSO and JWT access control.
-2. ⚡ **Webhook system** designed for high availability and low latency.
-3. ☁️ **Birdigo Form Embed**, a CDN-backed, globally distributed lead form.
-4. 💬 **RTM** (real-time messaging) across app and web.
-5. 🚀 **Hybrid caching** for the LeadX API, around **17% lower latency**.
-6. ☸️ **Kubernetes migration** of Birdigo's services, with RabbitMQ queues so one failure no longer cascades.
+1. ☸️ **Birdigo on our own Kubernetes clusters**: Hetzner Cloud plus a managed instance on Akamai India, geo redundancy and around **99% uptime**.
+2. 📞 **VoIP calling** in Birdigo, on our own telephony provider.
+3. 💬 **DeltaX One Messaging**: chats, threads, calls and more on web, desktop, iOS and Android.
+4. 🎙️ **Chat and voice bot platform**, built in .NET, on OpenAI and Gemini Live.
+5. ✨ **AI insights, actions and suggestions** in Birdigo, on open-source models running on RunPod.
+6. 🐇 **RabbitMQ queues** so one failing service no longer cascades.
 7. 📞 **Telephony latency fix**: critical services moved closer to the infrastructure in India.
-8. 📱 **Card Nudge** and **What's That Word?**, my own apps on Google Play.
+8. 🔐 **Auth platform** on OAuth 2.0 and OpenID Connect, with SSO and JWT access control.
+9. ⚡ **Webhook system** designed for high availability and low latency.
+10. ☁️ **Birdigo Form Embed**, a CDN-backed, globally distributed lead form.
+11. 💬 **RTM** (real-time messaging) across app and web.
+12. 🚀 **Hybrid caching** for the LeadX API, around **17% lower latency**.
+13. 📱 **Card Nudge** and **What's That Word?**, my own apps on Google Play.
 
 ### Follow-ups
 
-- [⚡ Read about the caching work](blog#cache)
 - [☸️ Tell me about the infrastructure work](#infra)
+- [⚡ Read about the caching work](blog#cache)
 - [🧱 Tell me about the .NET work](work#dotnet)
 - [📱 Show me my recent apps](projects)
-
-## Which clients did you build for? {#clients}
-
-<!-- thinking: Checking project history -->
-
-🏢 On Birdigo, my team delivered the REST APIs, web portal and mobile app for clients including **Nokia**, **HP India**, **Vivo** and **L'Oréal**.
-
-### Follow-ups
-
-- [🧑‍💻 What do you do today?](#now)
-- [📱 What's your Flutter experience?](work#flutter)

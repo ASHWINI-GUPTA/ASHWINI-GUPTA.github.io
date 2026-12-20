@@ -20,6 +20,9 @@ icon: fa-solid fa-code
 
 Crafting digital masterpieces in the .NET realm. The backend is **.NET heavy**, and the whole stack runs on **.NET 10**.
 
+- 🎙️ Lead the development of the **chat and voice bot platform**, which is built in .NET
+- 💬 The backend of **DeltaX One Messaging** is .NET too
+- 📞 Added **VoIP calling** to Birdigo, on our own telephony provider
 - 🔐 Designed an **OAuth 2.0** and **OpenID Connect** based auth system for Birdigo: SSO, JWT-based access control, and smooth integration with external identity providers.
 - ⚡ Designed a **highly available, low-latency webhook system** (because we don't leave events behind), with geo redundancy.
 - ☁️ Engineered the **Birdigo Form Embed**, a globally distributed lead collection form powered by a CDN.
@@ -59,7 +62,7 @@ For Birdigo I designed an authentication and authorization system built on **OAu
 
 In **Birdigo**, a CRM platform, conversations go both ways. Agents reach customers from Birdigo, and customers can reach a brand on its own pages, with the conversation landing in Birdigo for agents to pick up.
 
-- 📲 Channels: **WhatsApp**, **Instagram**, **Facebook Messenger** and **email**
+- 📲 Conversation channels: **WhatsApp**, **Instagram**, **Facebook Messenger** and **email**
 - ⚡ Real-time chat through a **SignalR** server
 - 📞 **Calling** over **PSTN** or **VoIP**. VoIP is new and runs on our own telephony provider (the kind of service Exotel offers)
 
@@ -111,7 +114,7 @@ The mobile and native apps are Flutter, and everything talks to a .NET backend.
 
 Birdigo is completely hosted on **Kubernetes**, and a lot of my recent work is about making it reliable and fast.
 
-- ☸️ **Two clusters**: one on **Hetzner Cloud** and one on **Akamai India**, plus some critical workloads on **Azure**
+- ☸️ **Two clusters**: our own on **Hetzner Cloud** and a managed Kubernetes instance on **Akamai India**, plus some critical workloads on **Azure**, with around **99% uptime**
 - 🌍 **Geo redundancy** for critical services like webhooks and the form embed
 - 🧰 **Jenkins** deployment pipelines and containerised applications
 - 🐇 **RabbitMQ** on Kubernetes, with clustering so there is no single broker to depend on
@@ -129,11 +132,10 @@ Birdigo is completely hosted on **Kubernetes**, and a lot of my recent work is a
 
 <!-- thinking: Reading experience/README.md | Separating chat, voice and insights -->
 
+- 🛠️ **Bot platform**: I lead the development of our chat and voice bot platform, built in **.NET**. It is about making bots easier to build and deploy, improving response quality and keeping AI costs under control
 - 💬 **Conversational bots**: **OpenAI** models power our chat bots
-- 🎙️ **Voice bots**: **Gemini Live** models run our voice bot platform, including triage agents. I work on making bots easier to build and deploy
+- 🎙️ **Voice bots**: **Gemini Live** models run our voice bot platform, including triage agents
 - 📇 **Birdigo insights, actions and suggestions**: handled by open-source models that we run ourselves with **vLLM** on **RunPod**
-- 🗃️ **Conversation caching**: a **DragonflyDB** based approach for a .NET conversation engine, to cut repeated AI requests and avoid reprocessing the whole history
-- 💸 Keeping an eye on **AI costs** while improving response quality
 
 ### Follow-ups
 

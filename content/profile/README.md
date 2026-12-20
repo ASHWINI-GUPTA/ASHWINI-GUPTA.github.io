@@ -57,7 +57,7 @@ The short list:
 - 🌐 **Web & desktop:** Vue for web portals, Electron for Windows and Mac
 - ⚡ **Real-time & caching:** SignalR, hybrid caching (in-memory + Redis), DragonflyDB
 - 🐇 **Messaging & events:** RabbitMQ queues, highly available webhooks, CDN-delivered embeds
-- ☸️ **Infra:** Kubernetes (Hetzner Cloud, Akamai India, Azure), Jenkins, Elasticsearch and Kibana
+- ☸️ **Infra:** Kubernetes (Hetzner Cloud, managed Akamai India, Azure), Jenkins, Elasticsearch and Kibana
 - 🤖 **AI:** OpenAI, Gemini Live, open-source models with vLLM on RunPod
 - 🧰 **Tooling:** Visual Studio, VS Code, Rider, Docker, WSL
 
