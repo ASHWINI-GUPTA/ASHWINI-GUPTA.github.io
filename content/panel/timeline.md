@@ -5,9 +5,9 @@ icon: fa-solid fa-timeline
 
 ### 2022 to now
 
-**Senior Product Engineer & Team Lead** · DeltaX
+**Senior Software Engineer / Technical Lead** · DeltaX
 
-Leads the .NET and Flutter team on Birdigo: auth, webhooks, form embed and real-time messaging. [More →](chat:experience)
+Leads Birdigo, a CRM, and is product manager of DeltaX One Messaging. Auth, webhooks, form embed, real-time messaging, Kubernetes, RabbitMQ and AI. [More →](chat:experience)
 
 ### 2018 to 2022
 

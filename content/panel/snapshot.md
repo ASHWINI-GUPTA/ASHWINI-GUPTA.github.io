@@ -7,13 +7,13 @@ icon: fa-regular fa-id-card
 
 ## Ashwini Gupta
 
-Senior Software Engineer & Team Lead
+Senior Software Engineer / Technical Lead
 
 📍 Bhopal, Madhya Pradesh, India
 
 ### Right now
 
-Leading a team of **.NET** and **Flutter** developers at **DeltaX**, building **Birdigo**.
+Leading **[Birdigo](https://birdigo.com)**, a CRM, with a team of **.NET** and **Flutter** developers at **DeltaX**, and product managing **[DeltaX One Messaging](https://messaging.deltax.one)**.
 
 ### Good at
 
@@ -22,6 +22,8 @@ Leading a team of **.NET** and **Flutter** developers at **DeltaX**, building **
 - Event delivery: highly available **webhooks**
 - Caching and performance: hybrid in-memory + Redis
 - Cross-platform apps with **Flutter**
+- Infrastructure: **Kubernetes**, **RabbitMQ**, **DragonflyDB**
+- AI: chat and voice bots, **Ollama**, **vLLM**, **Gemini Live**
 
 ### Highlights
 

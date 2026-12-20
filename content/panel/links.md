@@ -10,6 +10,11 @@ icon: fa-solid fa-link
 - [X: @fnlsg](https://twitter.com/fnlsg)
 - [Email: ashwini@fnlsg.in](mailto:ashwini@fnlsg.in)
 
+### At work
+
+- [Birdigo, the CRM I lead](https://birdigo.com)
+- [DeltaX One Messaging, where I am product manager](https://messaging.deltax.one)
+
 ### My apps
 
 - [Card Nudge on Google Play](https://play.google.com/store/apps/details?id=in.fnlsg.card)
