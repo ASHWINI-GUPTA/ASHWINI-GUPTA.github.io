@@ -11,10 +11,10 @@ Where would you like to start? 🚀
 
 ### Follow-ups
 
-- [What do you do today?](#now)
-- [What is Birdigo?](#birdigo)
-- [What is DeltaX One Messaging?](#messaging)
-- [Biggest things you've shipped?](#shipped)
+- [🧑‍💻 What do you do today?](#now)
+- [📇 What is Birdigo?](#birdigo)
+- [💬 What is DeltaX One Messaging?](#messaging)
+- [🏆 Biggest things you've shipped?](#shipped)
 
 ## What do you do today? {#now}
 
@@ -31,10 +31,10 @@ I lead a team of .NET and Flutter developers to design and deliver scalable, hig
 
 ### Follow-ups
 
-- [What is Birdigo?](#birdigo)
-- [What is DeltaX One Messaging?](#messaging)
-- [Tell me about the infrastructure work](#infra)
-- [What AI and LLM work have you done?](#ai)
+- [📇 What is Birdigo?](#birdigo)
+- [💬 What is DeltaX One Messaging?](#messaging)
+- [☸️ Tell me about the infrastructure work](#infra)
+- [🤖 What AI and LLM work have you done?](#ai)
 
 ## Which products do you lead? {#products}
 
@@ -47,9 +47,9 @@ Two separate products at DeltaX:
 
 ### Follow-ups
 
-- [What is Birdigo?](#birdigo)
-- [What is DeltaX One Messaging?](#messaging)
-- [What do you do today?](#now)
+- [📇 What is Birdigo?](#birdigo)
+- [💬 What is DeltaX One Messaging?](#messaging)
+- [🧑‍💻 What do you do today?](#now)
 
 ## Tell me about the infrastructure work {#infra}
 
@@ -66,9 +66,9 @@ A lot of my recent work is about making Birdigo reliable and fast.
 
 ### Follow-ups
 
-- [What AI and LLM work have you done?](#ai)
-- [What is Birdigo?](#birdigo)
-- [Biggest things you've shipped?](#shipped)
+- [🤖 What AI and LLM work have you done?](#ai)
+- [📇 What is Birdigo?](#birdigo)
+- [🏆 Biggest things you've shipped?](#shipped)
 
 ## What AI and LLM work have you done? {#ai}
 
@@ -80,9 +80,9 @@ A lot of my recent work is about making Birdigo reliable and fast.
 
 ### Follow-ups
 
-- [Tell me about the infrastructure work](#infra)
-- [What is DeltaX One Messaging?](#messaging)
-- [Read the blog](blog)
+- [☸️ Tell me about the infrastructure work](#infra)
+- [💬 What is DeltaX One Messaging?](#messaging)
+- [📖 Read the blog](blog)
 
 ## What is Birdigo? {#birdigo}
 
@@ -101,10 +101,10 @@ A lot of my recent work is about making Birdigo reliable and fast.
 
 ### Follow-ups
 
-- [What is DeltaX One Messaging?](#messaging)
-- [Tell me about the infrastructure work](#infra)
-- [What does your stack look like?](#stack)
-- [Tell me about the auth system](work#auth)
+- [💬 What is DeltaX One Messaging?](#messaging)
+- [☸️ Tell me about the infrastructure work](#infra)
+- [🛠️ What does your stack look like?](#stack)
+- [🔐 Tell me about the auth system](work#auth)
 
 ## What is DeltaX One Messaging? {#messaging}
 
@@ -122,9 +122,9 @@ A lot of my recent work is about making Birdigo reliable and fast.
 
 ### Follow-ups
 
-- [What does your stack look like?](#stack)
-- [What's your Flutter experience?](work#flutter)
-- [What AI and LLM work have you done?](#ai)
+- [🛠️ What does your stack look like?](#stack)
+- [📱 What's your Flutter experience?](work#flutter)
+- [🤖 What AI and LLM work have you done?](#ai)
 
 ## What does your stack look like? {#stack}
 
@@ -146,9 +146,9 @@ A lot of my recent work is about making Birdigo reliable and fast.
 
 ### Follow-ups
 
-- [Tell me about the infrastructure work](#infra)
-- [What is Birdigo?](#birdigo)
-- [What is DeltaX One Messaging?](#messaging)
+- [☸️ Tell me about the infrastructure work](#infra)
+- [📇 What is Birdigo?](#birdigo)
+- [💬 What is DeltaX One Messaging?](#messaging)
 
 ## How did it start? {#begin}
 
@@ -165,9 +165,9 @@ Joined straight out of university and got to build a lot:
 
 ### Follow-ups
 
-- [Which clients did you build for?](#clients)
-- [What do you do today?](#now)
-- [Where did you study?](education)
+- [🏢 Which clients did you build for?](#clients)
+- [🧑‍💻 What do you do today?](#now)
+- [🎓 Where did you study?](education)
 
 ## Biggest things you've shipped? {#shipped}
 
@@ -185,9 +185,9 @@ A few I'm proud of:
 
 ### Follow-ups
 
-- [Read about the caching work](blog#cache)
-- [Tell me about the infrastructure work](#infra)
-- [Tell me about the .NET work](work#dotnet)
+- [⚡ Read about the caching work](blog#cache)
+- [☸️ Tell me about the infrastructure work](#infra)
+- [🧱 Tell me about the .NET work](work#dotnet)
 
 ## Which clients did you build for? {#clients}
 
@@ -197,5 +197,5 @@ A few I'm proud of:
 
 ### Follow-ups
 
-- [What do you do today?](#now)
-- [What's your Flutter experience?](work#flutter)
+- [🧑‍💻 What do you do today?](#now)
+- [📱 What's your Flutter experience?](work#flutter)

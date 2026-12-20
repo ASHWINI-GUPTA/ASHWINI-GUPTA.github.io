@@ -23,10 +23,10 @@ This is a chat, not a page: pick a question below and I'll answer it.
 
 ### Follow-ups
 
-- [Who are you, really?](#who)
-- [What's your tech stack?](#stack)
-- [What's the Hakuna Matata thing?](#mantra)
-- [Show me your experience](experience)
+- [🕵️ Who are you, really?](#who)
+- [🛠️ What's your tech stack?](#stack)
+- [🧘 What's the Hakuna Matata thing?](#mantra)
+- [💼 Show me your experience](experience)
 
 ## Who are you, really? {#who}
 
@@ -38,10 +38,10 @@ I lead a team building scalable backends and pixel-perfect UIs. With .NET we del
 
 ### Follow-ups
 
-- [What's your tech stack?](#stack)
-- [What have you built?](work)
-- [Show me your recent apps](projects)
-- [How did you get here?](experience)
+- [🛠️ What's your tech stack?](#stack)
+- [🧰 What have you built?](work)
+- [📱 Show me your recent apps](projects)
+- [🧭 How did you get here?](experience)
 
 ## What's your tech stack? {#stack}
 
@@ -57,9 +57,9 @@ The short list:
 
 ### Follow-ups
 
-- [Where have you used these?](experience)
-- [Any writing on these topics?](blog)
-- [Tell me about the .NET work](work#dotnet)
+- [🧭 Where have you used these?](experience)
+- [✍️ Any writing on these topics?](blog)
+- [🧱 Tell me about the .NET work](work#dotnet)
 
 ## What's the Hakuna Matata thing? {#mantra}
 
@@ -73,5 +73,5 @@ Embrace the code, feel the flow, and remember: in programming, it means no error
 
 ### Follow-ups
 
-- [Who are you, really?](#who)
-- [How can I reach you?](contact)
+- [🕵️ Who are you, really?](#who)
+- [👋 How can I reach you?](contact)

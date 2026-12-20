@@ -9,10 +9,10 @@ Two main worlds: **.NET** for the backend and **Flutter** for the apps. Pick one
 
 ### Follow-ups
 
-- [The .NET side](#dotnet)
-- [The Flutter side](#flutter)
-- [Show me my recent apps](projects)
-- [How do you approach engineering?](#approach)
+- [🧱 The .NET side](#dotnet)
+- [📱 The Flutter side](#flutter)
+- [📱 Show me my recent apps](projects)
+- [🧠 How do you approach engineering?](#approach)
 
 ## The .NET side {#dotnet}
 
@@ -29,10 +29,10 @@ Every project reflects my passion for scalable, high-performance architectures, 
 
 ### Follow-ups
 
-- [Tell me more about the auth system](#auth)
-- [What does your stack look like?](experience#stack)
-- [The Flutter side](#flutter)
-- [Show me the writing](blog)
+- [🔐 Tell me more about the auth system](#auth)
+- [🛠️ What does your stack look like?](experience#stack)
+- [📱 The Flutter side](#flutter)
+- [✍️ Show me the writing](blog)
 
 ## Tell me more about the auth system {#auth}
 
@@ -46,8 +46,8 @@ For Birdigo I designed an authentication and authorization system built on **OAu
 
 ### Follow-ups
 
-- [What else did you build?](#dotnet)
-- [Where does this sit in your career?](experience#now)
+- [🧰 What else did you build?](#dotnet)
+- [🧭 Where does this sit in your career?](experience#now)
 
 ## The Flutter side {#flutter}
 
@@ -59,9 +59,9 @@ Our Flutter expertise lets us turn complex ideas into user-friendly interfaces. 
 
 ### Follow-ups
 
-- [Show me my recent apps](projects)
-- [The .NET side](#dotnet)
-- [How do you approach engineering?](#approach)
+- [📱 Show me my recent apps](projects)
+- [🧱 The .NET side](#dotnet)
+- [🧠 How do you approach engineering?](#approach)
 
 ## How do you approach engineering? {#approach}
 
@@ -74,5 +74,5 @@ Our Flutter expertise lets us turn complex ideas into user-friendly interfaces. 
 
 ### Follow-ups
 
-- [Show me results](experience#shipped)
-- [Read the blog](blog)
+- [🏆 Show me results](experience#shipped)
+- [📖 Read the blog](blog)

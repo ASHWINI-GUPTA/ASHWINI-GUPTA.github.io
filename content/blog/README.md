@@ -11,10 +11,10 @@ What are you in the mood for?
 
 ### Follow-ups
 
-- [Latest posts](#recent)
-- [Performance & caching](#cache)
-- [.NET fundamentals](#dotnet)
-- [Older posts](#older)
+- [🆕 Latest posts](#recent)
+- [⚡ Performance & caching](#cache)
+- [🧱 .NET fundamentals](#dotnet)
+- [📚 Older posts](#older)
 
 ## Latest posts {#recent}
 
@@ -26,8 +26,8 @@ What are you in the mood for?
 
 ### Follow-ups
 
-- [Tell me about the caching post](#cache)
-- [Older posts](#older)
+- [⚡ Tell me about the caching post](#cache)
+- [📚 Older posts](#older)
 
 ## Performance & caching {#cache}
 
@@ -39,8 +39,8 @@ I combined an **in-memory** layer with **Redis** to cut LeadX API response times
 
 ### Follow-ups
 
-- [.NET fundamentals](#dotnet)
-- [What else have you built?](work#dotnet)
+- [🧱 .NET fundamentals](#dotnet)
+- [🧰 What else have you built?](work#dotnet)
 
 ## .NET fundamentals {#dotnet}
 
@@ -52,8 +52,8 @@ I combined an **in-memory** layer with **Redis** to cut LeadX API response times
 
 ### Follow-ups
 
-- [Latest posts](#recent)
-- [Older posts](#older)
+- [🆕 Latest posts](#recent)
+- [📚 Older posts](#older)
 
 ## Older posts {#older}
 
@@ -66,5 +66,5 @@ I combined an **in-memory** layer with **Redis** to cut LeadX API response times
 
 ### Follow-ups
 
-- [Latest posts](#recent)
-- [How can I reach you?](contact)
+- [🆕 Latest posts](#recent)
+- [👋 How can I reach you?](contact)

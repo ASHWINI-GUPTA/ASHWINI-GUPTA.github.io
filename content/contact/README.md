@@ -9,9 +9,9 @@ Happy to chat about .NET, Flutter, architecture, or a good bug story 🐛. Here'
 
 ### Follow-ups
 
-- [Email](#email)
-- [Social links](#social)
-- [Where are you based?](#where)
+- [📧 Email](#email)
+- [🔗 Social links](#social)
+- [📍 Where are you based?](#where)
 
 ## Email {#email}
 
@@ -21,8 +21,8 @@ Happy to chat about .NET, Flutter, architecture, or a good bug story 🐛. Here'
 
 ### Follow-ups
 
-- [Social links](#social)
-- [Where are you based?](#where)
+- [🔗 Social links](#social)
+- [📍 Where are you based?](#where)
 
 ## Social links {#social}
 
@@ -34,8 +34,8 @@ Happy to chat about .NET, Flutter, architecture, or a good bug story 🐛. Here'
 
 ### Follow-ups
 
-- [Email](#email)
-- [Read the blog](blog)
+- [📧 Email](#email)
+- [📖 Read the blog](blog)
 
 ## Where are you based? {#where}
 
@@ -45,5 +45,5 @@ Happy to chat about .NET, Flutter, architecture, or a good bug story 🐛. Here'
 
 ### Follow-ups
 
-- [Email](#email)
-- [Show me your profile](profile)
+- [📧 Email](#email)
+- [🙋 Show me your profile](profile)

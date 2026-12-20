@@ -11,10 +11,10 @@ Pick one.
 
 ### Follow-ups
 
-- [Tell me about Card Nudge](#card-nudge)
-- [Tell me about What's That Word?](#wtf)
-- [Where are your other projects?](#more)
-- [How are they built?](#stack)
+- [💳 Tell me about Card Nudge](#card-nudge)
+- [🔤 Tell me about What's That Word?](#wtf)
+- [🐙 Where are your other projects?](#more)
+- [🛠️ How are they built?](#stack)
 
 ## Card Nudge {#card-nudge}
 
@@ -44,9 +44,9 @@ Website: [nudge.fnlsg.in](https://nudge.fnlsg.in/). The code is on [GitHub](http
 
 ### Follow-ups
 
-- [How does bill detection work?](#bills)
-- [Show me What's That Word?](#wtf)
-- [How are they built?](#stack)
+- [🔔 How does bill detection work?](#bills)
+- [🔤 Show me What's That Word?](#wtf)
+- [🛠️ How are they built?](#stack)
 
 ## How does bill detection work? {#bills}
 
@@ -64,9 +64,9 @@ It watches for card messages and turns them into suggestions you approve.
 
 ### Follow-ups
 
-- [Back to Card Nudge](#card-nudge)
-- [How are they built?](#stack)
-- [Show me What's That Word?](#wtf)
+- [↩️ Back to Card Nudge](#card-nudge)
+- [🛠️ How are they built?](#stack)
+- [🔤 Show me What's That Word?](#wtf)
 
 ## What's That Word? {#wtf}
 
@@ -94,9 +94,9 @@ Website: [wtf.fnlsg.in](https://wtf.fnlsg.in/).
 
 ### Follow-ups
 
-- [How does it help me remember?](#remember)
-- [Show me Card Nudge](#card-nudge)
-- [How are they built?](#stack)
+- [🧩 How does it help me remember?](#remember)
+- [💳 Show me Card Nudge](#card-nudge)
+- [🛠️ How are they built?](#stack)
 
 ## How does WTF help me remember words? {#remember}
 
@@ -115,9 +115,9 @@ You can also pick your language (English or Hindi), theme, notifications and lea
 
 ### Follow-ups
 
-- [Back to What's That Word?](#wtf)
-- [Show me Card Nudge](#card-nudge)
-- [How are they built?](#stack)
+- [↩️ Back to What's That Word?](#wtf)
+- [💳 Show me Card Nudge](#card-nudge)
+- [🛠️ How are they built?](#stack)
 
 ## Where are your other projects? {#more}
 
@@ -127,9 +127,9 @@ These two are just the recent ones I have published on Google Play. The rest of 
 
 ### Follow-ups
 
-- [Show me Card Nudge](#card-nudge)
-- [Show me What's That Word?](#wtf)
-- [What do you do at work?](work)
+- [💳 Show me Card Nudge](#card-nudge)
+- [🔤 Show me What's That Word?](#wtf)
+- [💼 What do you do at work?](work)
 
 ## How are they built? {#stack}
 
@@ -144,7 +144,7 @@ Same idea in both: keep the app fast and useful on the phone first.
 
 ### Follow-ups
 
-- [What else do you build?](work)
-- [Show me Card Nudge](#card-nudge)
-- [Show me What's That Word?](#wtf)
-- [How can I reach you?](contact)
+- [🧰 What else do you build?](work)
+- [💳 Show me Card Nudge](#card-nudge)
+- [🔤 Show me What's That Word?](#wtf)
+- [👋 How can I reach you?](contact)

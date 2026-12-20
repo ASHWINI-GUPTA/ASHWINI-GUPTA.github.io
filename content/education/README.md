@@ -9,9 +9,9 @@ Two stops, one very long quest. 🎓
 
 ### Follow-ups
 
-- [University](#uni)
-- [School](#school)
-- [What happened after?](experience#begin)
+- [🎓 University](#uni)
+- [🏫 School](#school)
+- [➡️ What happened after?](experience#begin)
 
 ## University {#uni}
 
@@ -23,8 +23,8 @@ I completed the epic quest known as *Graduation*, a four-year marathon.
 
 ### Follow-ups
 
-- [School](#school)
-- [What happened after?](experience#begin)
+- [🏫 School](#school)
+- [➡️ What happened after?](experience#begin)
 
 ## School {#school}
 
@@ -36,5 +36,5 @@ The rollercoaster ride of knowledge.
 
 ### Follow-ups
 
-- [University](#uni)
-- [Show me your profile](profile)
+- [🎓 University](#uni)
+- [🙋 Show me your profile](profile)
