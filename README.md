@@ -288,3 +288,6 @@ CNAME                    custom domain (delete if unused)
 - **Old content after an edit**: the browser cached the markdown. Hard refresh (`Ctrl`+`Shift`+`R`).
 - **A follow-up chip does nothing useful**: its target does not exist. The checker reports these.
 
+## Credits
+
+- The photo of the Upper Lake in Bhopal (`assets/images/bhopal-lake.webp`) is [Upper lake Bhopal](https://commons.wikimedia.org/wiki/File:Upper_lake_Bhopal.jpg) by Panwar abhi, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons. It was cropped and resized for this site.
