@@ -13,7 +13,7 @@ Senior Software Engineer / Technical Lead
 
 ### Right now
 
-Leading **[Birdigo](https://birdigo.com)**, a CRM, with a team of **.NET** and **Flutter** developers at **DeltaX**, and product managing **[DeltaX One Messaging](https://messaging.deltax.one)**.
+Leading **[Birdigo](https://birdigo.com)**, a CRM platform, with a team of **.NET** and **Flutter** developers at **DeltaX**. Also involved in **[DeltaX One Messaging](https://messaging.deltax.one)**, a separate business messaging product.
 
 ### Good at
 

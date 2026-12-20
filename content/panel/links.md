@@ -12,8 +12,8 @@ icon: fa-solid fa-link
 
 ### At work
 
-- [Birdigo, the CRM I lead](https://birdigo.com)
-- [DeltaX One Messaging, where I am product manager](https://messaging.deltax.one)
+- [Birdigo, the CRM platform I lead](https://birdigo.com)
+- [DeltaX One Messaging, a separate DeltaX product I work on](https://messaging.deltax.one)
 
 ### My apps
 

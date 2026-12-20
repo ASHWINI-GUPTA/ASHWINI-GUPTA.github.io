@@ -5,15 +5,15 @@ icon: fa-solid fa-laptop
 
 # Experience
 
-I've spent my whole career at **DeltaX**, growing from Product Engineer to Senior Software Engineer / Technical Lead. I lead **Birdigo**, a CRM, and I am the product manager for **DeltaX One Messaging**.
+I've spent my whole career at **DeltaX**, growing from Product Engineer to Senior Software Engineer / Technical Lead. I lead **Birdigo**, a CRM platform, and I am also involved in **DeltaX One Messaging**, a separate business messaging product.
 
 Where would you like to start?
 
 ### Follow-ups
 
 - [What do you do today?](#now)
-- [Which products do you lead?](#products)
-- [How did it start?](#begin)
+- [What is Birdigo?](#birdigo)
+- [What is DeltaX One Messaging?](#messaging)
 - [Biggest things you've shipped?](#shipped)
 
 ## What do you do today? {#now}
@@ -31,24 +31,24 @@ I lead a team of .NET and Flutter developers to design and deliver scalable, hig
 
 ### Follow-ups
 
-- [Which products do you lead?](#products)
+- [What is Birdigo?](#birdigo)
+- [What is DeltaX One Messaging?](#messaging)
 - [Tell me about the infrastructure work](#infra)
 - [What AI and LLM work have you done?](#ai)
-- [Tell me about the auth system](work#auth)
 
 ## Which products do you lead? {#products}
 
-<!-- thinking: Reading experience/README.md | Listing the products I own -->
+<!-- thinking: Reading experience/README.md | Listing the products -->
 
-Two products, two different hats:
+Two separate products at DeltaX:
 
-- **[Birdigo](https://birdigo.com)**: a CRM. I lead it, from the architecture and infrastructure to the team that builds it.
-- **[DeltaX One Messaging](https://messaging.deltax.one)**: a messaging application available on **Web, Desktop, Mac, iOS and Android**. I am its product manager.
+- **[Birdigo](https://birdigo.com)**: a CRM platform. I lead it.
+- **[DeltaX One Messaging](https://messaging.deltax.one)**: a business messaging app, unrelated to Birdigo. I am involved as its product manager.
 
 ### Follow-ups
 
-- [Tell me about the messaging apps](#apps)
-- [Tell me about the infrastructure work](#infra)
+- [What is Birdigo?](#birdigo)
+- [What is DeltaX One Messaging?](#messaging)
 - [What do you do today?](#now)
 
 ## Tell me about the infrastructure work {#infra}
@@ -67,7 +67,7 @@ A lot of my recent work is about making Birdigo reliable and fast.
 ### Follow-ups
 
 - [What AI and LLM work have you done?](#ai)
-- [Tell me about the messaging apps](#apps)
+- [What is Birdigo?](#birdigo)
 - [Biggest things you've shipped?](#shipped)
 
 ## What AI and LLM work have you done? {#ai}
@@ -81,25 +81,44 @@ A lot of my recent work is about making Birdigo reliable and fast.
 ### Follow-ups
 
 - [Tell me about the infrastructure work](#infra)
-- [Which products do you lead?](#products)
+- [What is DeltaX One Messaging?](#messaging)
 - [Read the blog](blog)
 
-## Tell me about the messaging apps {#apps}
+## What is Birdigo? {#birdigo}
 
-<!-- thinking: Reading experience/README.md | Checking the feature list -->
+<!-- thinking: Reading experience/README.md | Listing the channels | Separating leads, conversations and calling -->
 
-I work on Birdigo's **Flutter** mobile app and its business messaging features:
+**[Birdigo](https://birdigo.com)** is a CRM platform, in the same space as Salesforce. I lead it. What makes it different is the conversations: you can reach customers from Birdigo, and customers can also reach a brand on its own pages, with the conversation landing in Birdigo for agents to pick up.
 
-- One-to-one and group chats
-- Mentions and reactions
-- File sharing
-- Notifications and real-time presence
-
-As product manager of **[DeltaX One Messaging](https://messaging.deltax.one)**, I look after the same kind of experience across Web, Desktop, Mac, iOS and Android.
+- **Channels**: WhatsApp, Instagram, Facebook Messenger and email
+- **Lead collection**: integrations with Facebook and other sources, plus the **Birdigo Form Embed**. Drop it on your website, or use the embed tags to send leads to the platform
+- **Sales workflow**: manage leads and opportunities, appointments, outreach and calling in one place
+- **Calling**: VoIP calling is new, running on our own telephony provider (the kind of service Exotel offers)
+- **Real-time chat**: conversations update live through a **SignalR** server
+- **Multi-tenant** by design
 
 ### Follow-ups
 
-- [Which products do you lead?](#products)
+- [What is DeltaX One Messaging?](#messaging)
+- [Tell me about the infrastructure work](#infra)
+- [Tell me about the auth system](work#auth)
+
+## What is DeltaX One Messaging? {#messaging}
+
+<!-- thinking: Reading experience/README.md | Checking it is separate from Birdigo -->
+
+**[DeltaX One Messaging](https://messaging.deltax.one)** is a separate DeltaX product, unrelated to Birdigo. It is a **business messaging application** for Web, Desktop, Mac, iOS and Android, and I am involved as its product manager.
+
+- One-to-one and group chats
+- Threads and mentions
+- Do Not Disturb
+- Media sharing
+- Voice and video calls, over our own telephony provider
+- **Multi-tenant** by design
+
+### Follow-ups
+
+- [What is Birdigo?](#birdigo)
 - [What's your Flutter experience?](work#flutter)
 - [What AI and LLM work have you done?](#ai)
 

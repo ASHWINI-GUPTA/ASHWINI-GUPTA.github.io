@@ -7,7 +7,7 @@ icon: fa-solid fa-timeline
 
 **Senior Software Engineer / Technical Lead** · DeltaX
 
-Leads Birdigo, a CRM, and is product manager of DeltaX One Messaging. Auth, webhooks, form embed, real-time messaging, Kubernetes, RabbitMQ and AI. [More →](chat:experience)
+Leads Birdigo, a CRM platform, and is involved in DeltaX One Messaging, a separate business messaging product. Auth, webhooks, form embed, real-time messaging, VoIP calling, Kubernetes, RabbitMQ and AI. [More →](chat:experience)
 
 ### 2018 to 2022
 
