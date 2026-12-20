@@ -36,7 +36,7 @@ I speak fluent **.NET-ese** 💜. I'm basically a developer in the cosmic coding
 
 I lead a team building scalable backends and pixel-perfect UIs. With .NET we deliver secure, high-performance APIs and enterprise solutions. With Flutter we craft cross-platform apps. We believe in clean architecture, test-driven development, and turning complex challenges into elegant, maintainable code.
 
-At **DeltaX** I lead **[Birdigo](https://birdigo.com)**, a CRM platform that brings WhatsApp, Instagram, Messenger and email conversations, leads and calling into one place. I'm also involved in **[DeltaX One Messaging](https://messaging.deltax.one)**, a separate business messaging app. On the side I publish my own apps on Google Play 📱.
+At **DeltaX** I lead **[Birdigo](https://birdigo.com)**, a CRM platform built around an ecosystem of engagement: WhatsApp, Instagram, Messenger and email conversations, PSTN and VoIP calling, and lead management, in one sleek UI. I'm also involved in **[DeltaX One Messaging](https://messaging.deltax.one)**, a separate business messaging app. On the side I publish my own apps on Google Play 📱.
 
 ### Follow-ups
 

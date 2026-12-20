@@ -93,14 +93,15 @@ AI shows up in a few places across the platform 🤖
 
 <!-- thinking: Reading experience/README.md | Listing the channels | Separating leads, conversations and calling -->
 
-**[Birdigo](https://birdigo.com)** is a CRM platform, in the same space as Salesforce. I lead it. What makes it different is the conversations: you can reach customers from Birdigo, and customers can also reach a brand on its own pages, with the conversation landing in Birdigo for agents to pick up.
+**[Birdigo](https://birdigo.com)** is a CRM platform, in the same space as Salesforce. I lead it. What sets it apart is the **ecosystem of engagement** around the CRM: many ways to reach your customers, all in one place, behind a sleek UI that gets things done quickly.
 
-- 📲 **Channels**: WhatsApp, Instagram, Facebook Messenger and email
+- 📲 **Conversational channels**: WhatsApp, Instagram, Facebook Messenger and email. Conversations go both ways: you reach out from Birdigo, and customers can reach a brand on its own pages, with the conversation landing in Birdigo for agents to pick up
+- 📞 **Calling**: reach customers over a phone call, through **PSTN** or **VoIP**. VoIP is new, and runs on our own telephony provider (the kind of service Exotel offers)
+- ✨ **Sleek UI**: built to get things done quickly, on the web and on iOS and Android
 - 🎯 **Lead collection**: integrations with Facebook and other sources, plus the **Birdigo Form Embed**. Drop it on your website, or use the embed tags to send leads to the platform
 - 📅 **Sales workflow**: manage leads and opportunities, appointments, outreach and calling in one place
-- 📞 **Calling**: VoIP calling is new, running on our own telephony provider (the kind of service Exotel offers)
 - ⚡ **Real-time chat**: conversations update live through a **SignalR** server
-- ✨ **AI**: lots of AI insights, actions and suggestions, powered by open-source models on our own GPU instance
+- 🤖 **AI**: lots of AI insights, actions and suggestions, powered by open-source models on our own GPU instance
 - 🏢 **Multi-tenant** by design
 - 🛠️ **Built with**: .NET 10 backend, Vue web portal, Flutter apps for iOS and Android
 - ☁️ **Hosting**: Kubernetes on Hetzner Cloud and Akamai India, some critical workloads on Azure, and geo redundancy for webhooks and the embed

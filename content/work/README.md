@@ -61,7 +61,7 @@ In **Birdigo**, a CRM platform, conversations go both ways. Agents reach custome
 
 - 📲 Channels: **WhatsApp**, **Instagram**, **Facebook Messenger** and **email**
 - ⚡ Real-time chat through a **SignalR** server
-- 📞 **VoIP calling**, running on our own telephony provider (the kind of service Exotel offers)
+- 📞 **Calling** over **PSTN** or **VoIP**. VoIP is new and runs on our own telephony provider (the kind of service Exotel offers)
 
 **DeltaX One Messaging** is a separate product: a business messaging app with one-to-one and group chats, threads, mentions, Do Not Disturb, media sharing, and voice and video calls on the same telephony provider.
 
