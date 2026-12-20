@@ -5,7 +5,7 @@ icon: fa-solid fa-laptop
 
 # Experience
 
-I've spent my whole career at **DeltaX**, growing from Product Engineer to Senior Software Engineer / Technical Lead. I lead **Birdigo**, a CRM platform, and I am also involved in **DeltaX One Messaging**, a separate business messaging product.
+I've spent my whole career at **DeltaX**, growing from Product Engineer to Senior Product Engineer / Technical Lead. I lead **Birdigo**, a CRM platform, and I am also involved in **DeltaX One Messaging**, a separate business messaging product.
 
 Where would you like to start? 🚀
 
@@ -20,7 +20,7 @@ Where would you like to start? 🚀
 
 <!-- thinking: Reading experience/README.md | Finding the current role -->
 
-**Senior Software Engineer / Technical Lead** · DeltaX · 2022 to present
+**Senior Product Engineer / Technical Lead** · DeltaX · 2022 to present
 
 I lead a team of .NET and Flutter developers to design and deliver scalable, high-performance applications for Birdigo. Lately my work spans infrastructure, reliability, messaging and AI. Key contributions:
 

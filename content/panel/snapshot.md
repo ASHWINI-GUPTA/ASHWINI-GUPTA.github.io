@@ -7,7 +7,7 @@ icon: fa-regular fa-id-card
 
 ## Ashwini Gupta
 
-Senior Software Engineer / Technical Lead
+Senior Product Engineer / Technical Lead
 
 📍 Bhopal, Madhya Pradesh, India
 

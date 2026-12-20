@@ -17,7 +17,7 @@ icon: fa-regular fa-user
     "thinking" steps shown before the answer (see any section below).
 -->
 
-Hey, I'm **Ashwini** 👋 Senior Software Engineer from Bhopal, India. I lead a team of **.NET** and **Flutter** developers and build things that are meant to scale 🚀.
+Hey, I'm **Ashwini** 👋 Senior Product Engineer from Bhopal, India. I lead a team of **.NET** and **Flutter** developers and build things that are meant to scale 🚀.
 
 This is a chat, not a page: pick a question below and I'll answer it.
 
