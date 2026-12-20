@@ -36,11 +36,13 @@ I speak fluent **.NET-ese** 💜. I'm basically a developer in the cosmic coding
 
 I lead a team building scalable backends and pixel-perfect UIs. With .NET we deliver secure, high-performance APIs and enterprise solutions. With Flutter we craft cross-platform apps. We believe in clean architecture, test-driven development, and turning complex challenges into elegant, maintainable code.
 
+At **DeltaX** I lead **[Birdigo](https://birdigo.com)**, a CRM platform that brings WhatsApp, Instagram, Messenger and email conversations, leads and calling into one place. I'm also involved in **[DeltaX One Messaging](https://messaging.deltax.one)**, a separate business messaging app. On the side I publish my own apps on Google Play 📱.
+
 ### Follow-ups
 
+- [📇 What is Birdigo?](experience#birdigo)
 - [🛠️ What's your tech stack?](#stack)
 - [🧰 What have you built?](work)
-- [📱 Show me your recent apps](projects)
 - [🧭 How did you get here?](experience)
 
 ## What's your tech stack? {#stack}
@@ -49,17 +51,22 @@ I lead a team building scalable backends and pixel-perfect UIs. With .NET we del
 
 The short list:
 
-- 🧱 **Backend:** C#, ASP.NET Core, .NET services, REST APIs
+- 🧱 **Backend:** C#, ASP.NET Core, **.NET 10**, REST APIs
 - 🔐 **Auth & security:** OAuth 2.0, OpenID Connect, JWT, SSO
-- 📱 **Mobile & UI:** Flutter, cross-platform apps
-- 🏗️ **Infra patterns:** CDN-delivered embeds, webhooks, hybrid caching (in-memory + Redis), real-time messaging
+- 📱 **Mobile:** Flutter, for iOS, Android and native apps
+- 🌐 **Web & desktop:** Vue for web portals, Electron for Windows and Mac
+- ⚡ **Real-time & caching:** SignalR, hybrid caching (in-memory + Redis), DragonflyDB
+- 🐇 **Messaging & events:** RabbitMQ queues, highly available webhooks, CDN-delivered embeds
+- ☸️ **Infra:** Kubernetes (Hetzner Cloud, Akamai India, Azure), Jenkins, Elasticsearch and Kibana
+- 🤖 **AI:** OpenAI, Gemini Live, open-source models with vLLM on RunPod
 - 🧰 **Tooling:** Visual Studio, VS Code, Rider, Docker, WSL
 
 ### Follow-ups
 
-- [🧭 Where have you used these?](experience)
-- [✍️ Any writing on these topics?](blog)
+- [☸️ How is it all hosted?](experience#stack)
 - [🧱 Tell me about the .NET work](work#dotnet)
+- [📱 Show me your recent apps](projects)
+- [✍️ Any writing on these topics?](blog)
 
 ## What's the Hakuna Matata thing? {#mantra}
 

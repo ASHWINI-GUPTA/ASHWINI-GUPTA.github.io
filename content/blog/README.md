@@ -37,9 +37,12 @@ What are you in the mood for?
 
 I combined an **in-memory** layer with **Redis** to cut LeadX API response times by around **17%**, balancing speed, resilience and reduced database load.
 
+Caching keeps coming back in my work. Since this post I have been evaluating **DragonflyDB** as a more highly available alternative to Redis and have started moving applications to it, and I use it for caching AI conversations too.
+
 ### Follow-ups
 
 - [🧱 .NET fundamentals](#dotnet)
+- [☸️ Tell me about the infrastructure work](experience#infra)
 - [🧰 What else have you built?](work#dotnet)
 
 ## .NET fundamentals {#dotnet}
@@ -53,6 +56,7 @@ I combined an **in-memory** layer with **Redis** to cut LeadX API response times
 ### Follow-ups
 
 - [🆕 Latest posts](#recent)
+- [🧱 What do you build with .NET?](work#dotnet)
 - [📚 Older posts](#older)
 
 ## Older posts {#older}

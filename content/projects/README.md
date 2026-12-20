@@ -125,11 +125,13 @@ You can also pick your language (English or Hindi), theme, notifications and lea
 
 These two are just the recent ones I have published on Google Play. The rest of my projects, big and small, are on my [GitHub profile](https://github.com/ASHWINI-GUPTA), so that is the best place to look around.
 
+My day job is different: at DeltaX I lead **[Birdigo](https://birdigo.com)**, a CRM platform, and I'm involved in **[DeltaX One Messaging](https://messaging.deltax.one)**. Those are company products, so they are not on my GitHub.
+
 ### Follow-ups
 
 - [💳 Show me Card Nudge](#card-nudge)
 - [🔤 Show me What's That Word?](#wtf)
-- [💼 What do you do at work?](work)
+- [📇 What do you build at work?](experience#products)
 
 ## How are they built? {#stack}
 
@@ -142,9 +144,11 @@ Both are **Flutter** apps written in Dart, with **Riverpod** for state and **Hiv
 
 Same idea in both: keep the app fast and useful on the phone first.
 
+The same Flutter skills go into my day job: Birdigo's iOS and Android apps and DeltaX One Messaging's native apps are Flutter too.
+
 ### Follow-ups
 
-- [🧰 What else do you build?](work)
+- [📱 Where else do you use Flutter?](work#flutter)
 - [💳 Show me Card Nudge](#card-nudge)
 - [🔤 Show me What's That Word?](#wtf)
 - [👋 How can I reach you?](contact)

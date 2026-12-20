@@ -7,11 +7,20 @@ icon: fa-regular fa-envelope
 
 Happy to chat about .NET, Flutter, architecture, or a good bug story 🐛. Here's where to find me.
 
+Ask me about:
+
+- 🧱 .NET and architecture
+- 📱 Flutter apps
+- ☸️ Kubernetes and infrastructure
+- 📇 CRM and business messaging products
+- 🤖 AI agents and LLM apps
+
 ### Follow-ups
 
 - [📧 Email](#email)
 - [🔗 Social links](#social)
 - [📍 Where are you based?](#where)
+- [🧰 What do you work on?](work)
 
 ## Email {#email}
 

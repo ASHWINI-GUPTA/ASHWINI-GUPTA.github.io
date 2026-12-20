@@ -19,12 +19,13 @@ Two stops, one very long quest. 🎓
 
 **BML Munjal University** · 2014 to 2018 🎓
 
-I completed the epic quest known as *Graduation*, a four-year marathon.
+I completed the epic quest known as *Graduation*, a four-year marathon. Straight after, I joined **DeltaX** in 2018, where I still work 💼.
 
 ### Follow-ups
 
 - [🏫 School](#school)
 - [➡️ What happened after?](experience#begin)
+- [📇 What do you do today?](experience#now)
 
 ## School {#school}
 
