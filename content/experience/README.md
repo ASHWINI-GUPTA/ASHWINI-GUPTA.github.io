@@ -101,7 +101,7 @@ AI shows up in a few places across the platform 🤖
 - 🎯 **Lead collection**: integrations with Facebook and other sources, plus the **Birdigo Form Embed**. Drop it on your website, or use the embed tags to send leads to the platform
 - 📅 **Sales workflow**: manage leads and opportunities, appointments, outreach and calling in one place
 - ⚡ **Real-time chat**: conversations update live through a **SignalR** server
-- 🤖 **AI**: lots of AI insights, actions and suggestions, powered by open-source models on our own GPU instance
+- 🤖 **AI**: lots of AI insights, actions and suggestions, powered by open-source models that we run ourselves with **vLLM** on **RunPod**
 - 🏢 **Multi-tenant** by design
 - 🛠️ **Built with**: .NET 10 backend, Vue web portal, Flutter apps for iOS and Android
 - ☁️ **Hosting**: Kubernetes on Hetzner Cloud and Akamai India, some critical workloads on Azure, and geo redundancy for webhooks and the embed
