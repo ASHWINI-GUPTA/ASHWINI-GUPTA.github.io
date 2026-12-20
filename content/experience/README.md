@@ -69,20 +69,25 @@ A lot of my recent work is about making Birdigo reliable and fast.
 - [🤖 What AI and LLM work have you done?](#ai)
 - [📇 What is Birdigo?](#birdigo)
 - [🏆 Biggest things you've shipped?](#shipped)
+- [🧠 How do you approach engineering?](work#approach)
 
 ## What AI and LLM work have you done? {#ai}
 
-<!-- thinking: Reading experience/README.md | Separating experiments from shipped work -->
+<!-- thinking: Reading experience/README.md | Separating chat, voice and insights | Checking which models run where -->
 
-- 🎙️ **Chat and voice bots**: working on making them easier to build and deploy. I have explored **Gemini Live** for real-time voice conversations, including triage agents and ways to improve response quality while keeping AI costs under control.
-- 🧠 **Running models**: experimented with language models using **Ollama** and **vLLM** on GPU infrastructure.
+AI shows up in a few places across the platform 🤖
+
+- 💬 **Conversational bots**: we use **OpenAI** models for our chat bot needs.
+- 🎙️ **Voice bots**: our voice bot platform runs on **Gemini Live** models for real-time conversations, including triage agents. I work on making bots easier to build and deploy, and on improving response quality while keeping AI costs under control.
+- 📇 **Birdigo insights**: AI insights, AI actions and AI suggestions in Birdigo are served by open-source models that we run ourselves with **vLLM** on **RunPod**.
 - 🗃️ **Caching for conversations**: designed a caching approach on **DragonflyDB** for a .NET conversation engine, to reduce repeated AI requests and avoid reprocessing the whole conversation history every time.
 
 ### Follow-ups
 
 - [☸️ Tell me about the infrastructure work](#infra)
+- [📇 What is Birdigo?](#birdigo)
 - [💬 What is DeltaX One Messaging?](#messaging)
-- [📖 Read the blog](blog)
+- [🤖 AI in what I do](work#ai)
 
 ## What is Birdigo? {#birdigo}
 
@@ -95,6 +100,7 @@ A lot of my recent work is about making Birdigo reliable and fast.
 - 📅 **Sales workflow**: manage leads and opportunities, appointments, outreach and calling in one place
 - 📞 **Calling**: VoIP calling is new, running on our own telephony provider (the kind of service Exotel offers)
 - ⚡ **Real-time chat**: conversations update live through a **SignalR** server
+- ✨ **AI**: lots of AI insights, actions and suggestions, powered by open-source models on our own GPU instance
 - 🏢 **Multi-tenant** by design
 - 🛠️ **Built with**: .NET 10 backend, Vue web portal, Flutter apps for iOS and Android
 - ☁️ **Hosting**: Kubernetes on Hetzner Cloud and Akamai India, some critical workloads on Azure, and geo redundancy for webhooks and the embed
@@ -105,6 +111,7 @@ A lot of my recent work is about making Birdigo reliable and fast.
 - [☸️ Tell me about the infrastructure work](#infra)
 - [🛠️ What does your stack look like?](#stack)
 - [🔐 Tell me about the auth system](work#auth)
+- [💬 How do conversations and calling work?](work#conversations)
 
 ## What is DeltaX One Messaging? {#messaging}
 
@@ -125,6 +132,7 @@ A lot of my recent work is about making Birdigo reliable and fast.
 - [🛠️ What does your stack look like?](#stack)
 - [📱 What's your Flutter experience?](work#flutter)
 - [🤖 What AI and LLM work have you done?](#ai)
+- [💬 How do calls and chats work?](work#conversations)
 
 ## What does your stack look like? {#stack}
 
@@ -149,6 +157,7 @@ A lot of my recent work is about making Birdigo reliable and fast.
 - [☸️ Tell me about the infrastructure work](#infra)
 - [📇 What is Birdigo?](#birdigo)
 - [💬 What is DeltaX One Messaging?](#messaging)
+- [🌐 And the web and desktop side?](work#web)
 
 ## How did it start? {#begin}
 
@@ -182,12 +191,14 @@ A few I'm proud of:
 5. 🚀 **Hybrid caching** for the LeadX API, around **17% lower latency**.
 6. ☸️ **Kubernetes migration** of Birdigo's services, with RabbitMQ queues so one failure no longer cascades.
 7. 📞 **Telephony latency fix**: critical services moved closer to the infrastructure in India.
+8. 📱 **Card Nudge** and **What's That Word?**, my own apps on Google Play.
 
 ### Follow-ups
 
 - [⚡ Read about the caching work](blog#cache)
 - [☸️ Tell me about the infrastructure work](#infra)
 - [🧱 Tell me about the .NET work](work#dotnet)
+- [📱 Show me my recent apps](projects)
 
 ## Which clients did you build for? {#clients}
 
