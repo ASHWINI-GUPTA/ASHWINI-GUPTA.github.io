@@ -17,15 +17,15 @@ icon: fa-regular fa-user
     "thinking" steps shown before the answer (see any section below).
 -->
 
-Hey, I'm **Ashwini** 👋 Senior Product Engineer from Bhopal, India. I lead a team of **.NET** and **Flutter** developers and build things that are meant to scale 🚀.
+Hey, I'm **Ashwini** 👋 Senior Product Engineer based in Pune, India, originally from Bhopal 🏞️. I lead a team of **.NET** and **Flutter** developers and build things that are meant to scale 🚀.
 
 This is a chat, not a page: pick a question below and I'll answer it.
 
 ### Follow-ups
 
 - [🕵️ Who are you, really?](#who)
+- [📍 Where are you from?](#origin)
 - [🛠️ What's your tech stack?](#stack)
-- [🧘 What's the Hakuna Matata thing?](#mantra)
 - [💼 Show me your experience](experience)
 
 ## Who are you, really? {#who}
@@ -67,6 +67,23 @@ The short list:
 - [🧱 Tell me about the .NET work](work#dotnet)
 - [📱 Show me your recent apps](projects)
 - [✍️ Any writing on these topics?](blog)
+
+## Where are you from? {#origin}
+
+<!-- thinking: Reading profile | Checking where I live and where I grew up -->
+
+I'm based in **Pune** 📍 these days, but my roots are in **Bhopal**, the City of Lakes 🏞️.
+
+![Sunlight breaking through the clouds over the Upper Lake in Bhopal](assets/images/bhopal-lake.webp)
+
+*📍 Upper Lake, Bhopal*
+
+### Follow-ups
+
+- [🕵️ Who are you, really?](#who)
+- [🧘 What's the Hakuna Matata thing?](#mantra)
+- [🧭 How did you get here?](experience)
+- [👋 How can I reach you?](contact)
 
 ## What's the Hakuna Matata thing? {#mantra}
 

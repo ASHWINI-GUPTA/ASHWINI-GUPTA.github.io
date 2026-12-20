@@ -50,7 +50,13 @@ Ask me about:
 
 <!-- thinking: Checking location -->
 
-📍 **Bhopal, Madhya Pradesh, India**
+📍 **Pune, Maharashtra, India**
+
+Originally from **Bhopal**, the City of Lakes 🏞️.
+
+![Sunlight breaking through the clouds over the Upper Lake in Bhopal](assets/images/bhopal-lake.webp)
+
+*📍 Upper Lake, Bhopal*
 
 ### Follow-ups
 

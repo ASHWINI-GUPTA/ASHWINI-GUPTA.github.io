@@ -9,7 +9,7 @@ icon: fa-regular fa-id-card
 
 Senior Product Engineer / Technical Lead
 
-📍 Bhopal, Madhya Pradesh, India
+📍 Pune, Maharashtra, India · originally from Bhopal
 
 ### Right now
 
