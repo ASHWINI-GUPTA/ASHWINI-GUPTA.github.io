@@ -6,7 +6,7 @@ icon: fa-solid fa-link
 ### Find me
 
 - [GitHub: ASHWINI-GUPTA](https://github.com/ASHWINI-GUPTA)
-- [LinkedIn: ashwinigupta4455](https://www.linkedin.com/in/ashwinigupta4455/)
+- [LinkedIn: Ashwini Gupta](https://www.linkedin.com/in/imashwinig/)
 - [X: @fnlsg](https://twitter.com/fnlsg)
 - [Email: ashwini@fnlsg.in](mailto:ashwini@fnlsg.in)
 

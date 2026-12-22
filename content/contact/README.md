@@ -38,7 +38,7 @@ Ask me about:
 <!-- thinking: Collecting profiles -->
 
 - 🐙 **GitHub:** [ASHWINI-GUPTA](https://github.com/ASHWINI-GUPTA)
-- 💼 **LinkedIn:** [ashwinigupta4455](https://www.linkedin.com/in/ashwinigupta4455/)
+- 💼 **LinkedIn:** [ashwinigupta4455](https://www.linkedin.com/in/imashwinig/)
 - 🐦 **X / Twitter:** [@fnlsg](https://twitter.com/fnlsg)
 
 ### Follow-ups
