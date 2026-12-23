@@ -122,6 +122,7 @@ Top to bottom (search for the banner comments):
 | `SITE` | Name used in the tab title and `/copy` |
 | markdown | `inline()` and `md()`: the small renderer (extend here to support new syntax) |
 | README parsing | `parseSection()`, `parseReadme()`, `loadContent()` (also loads the panel tabs) |
+| character | `buddy`: the animated avatar (`assets/character-animations/web/*.mp4`) in every `.buddy-slot`: `working-thinking` while answering (`buddy.working(true)`), `idle` otherwise. `claim()` keeps only the newest answer's avatar animated. Off under reduced motion and data saver |
 | animation | `sleep()`/`skipNow()`, `playBot()` (thinking steps then streamed text), `renderStatic()`, `renderAll()` |
 | actions | `answer()`, `follow()`, `startIntro()`: conversation flow. History lives in `history[chatId]` |
 | free text | `bestMatch()`, `freeText()` |

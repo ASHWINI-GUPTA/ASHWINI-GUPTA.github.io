@@ -194,6 +194,52 @@ const sleep = (ms) => skip ? Promise.resolve() : new Promise((r) => { const f = 
 function skipNow() { skip = true; [...pending].forEach((f) => f()); }
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* --------------------------- character ---------------------------- */
+// The animated avatar (assets/character-animations/web). Two clips: working-thinking while an
+// answer is being written, idle the rest of the time. It plays in every .buddy-slot: the sidebar
+// card, the phone top bar and the newest answer. The PNG stays underneath as the fallback, so
+// reduced motion and data saver simply keep the still photo.
+const buddy = (() => {
+  const on = !reduced && !(navigator.connection && navigator.connection.saveData);
+  const src = (m) => `./assets/character-animations/web/${m}.mp4`;
+  let mood = "idle";
+
+  function play(v) {
+    if (v.getAttribute("src") !== src(mood)) v.setAttribute("src", src(mood));
+    if (v.parentElement.getClientRects().length) v.play().catch(() => {});
+    else v.pause();   // a slot hidden by the layout (top bar on desktop, answer avatar on phones)
+  }
+  // true while answering, false when done
+  function working(yes) {
+    const m = yes ? "working-thinking" : "idle";
+    if (!on || m === mood) return;
+    mood = m;
+    document.querySelectorAll("video.buddy").forEach(play);
+  }
+  function attach(slot) {
+    if (!on || slot.querySelector("video")) return;
+    const v = document.createElement("video");
+    v.className = "buddy"; v.muted = true; v.playsInline = true; v.loop = true;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+    v.preload = "auto"; v.disablePictureInPicture = true;
+    v.addEventListener("playing", () => v.classList.add("on"));   // the photo shows until the first frame
+    slot.append(v);
+    requestAnimationFrame(() => play(v));   // after the message is in the page
+  }
+  // only the newest answer's avatar is alive; older ones go back to the photo
+  function claim(msg) {
+    document.querySelectorAll(".thread .avatar video").forEach((v) => v.remove());
+    const slot = msg && msg.querySelector(".avatar");
+    if (slot) attach(slot);
+  }
+  if (on) {
+    document.querySelectorAll(".buddy-slot").forEach(attach);
+    // crossing the phone breakpoint swaps which slots are visible
+    matchMedia("(max-width: 820px)").addEventListener("change", () => document.querySelectorAll("video.buddy").forEach(play));
+  }
+  return { working, claim };
+})();
+
 function nearBottom() { return scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 120; }
 function toBottom(force) { if (force || nearBottom()) scroller.scrollTop = scroller.scrollHeight; }
 
@@ -208,7 +254,7 @@ function userEl(text) {
 function botEl() {
   const d = document.createElement("div");
   d.className = "msg bot";
-  d.innerHTML = `<div class="avatar"><img src="${SITE.avatar}" alt="" /></div>
+  d.innerHTML = `<div class="avatar buddy-slot"><img src="${SITE.avatar}" alt="" /></div>
     <div class="body"><details class="thinking" hidden><summary><i class="fa-solid fa-chevron-right chev"></i><span class="label"></span></summary><ul class="steps"></ul></details>
     <div class="md"></div><div class="tail"></div></div>`;
   return d;
@@ -278,6 +324,7 @@ function renderAll() {
     thread.append(el);
     if (i === h.length - 1 && e.role === "bot") tailHtml(el, e);
   });
+  buddy.claim([...thread.querySelectorAll(".msg.bot")].pop());
   toBottom(true);
 }
 
@@ -290,9 +337,11 @@ async function playBot(entry, token) {
 async function playAnswer(entry, token) {
   const el = botEl();
   thread.append(el);
+  buddy.claim(el);
   const mdEl = el.querySelector(".md"), stepsEl = el.querySelector(".steps");
   const alive = () => token === runToken;
   toBottom(true);
+  if (entry.thinking.length) buddy.working(true);   // idle again when the run ends (run())
   if (entry.node) panelFocus(entry.chat, entry.node);   // the README tab shows which section is being read
 
   // thinking (commands have no steps, so they answer instantly)
@@ -338,7 +387,7 @@ async function playAnswer(entry, token) {
 function run(fn) {
   const token = ++runToken;
   skip = false; busy = true; syncSend();
-  currentRun = (async () => { try { await fn(token); } finally { if (token === runToken) { busy = false; skip = false; syncSend(); } } })();
+  currentRun = (async () => { try { await fn(token); } finally { if (token === runToken) { busy = false; skip = false; syncSend(); buddy.working(false); } } })();
   return currentRun;
 }
 
@@ -812,7 +861,7 @@ function renderSidebar() {
 function selectChat(id, opts = {}) {
   const chat = chats.find((c) => c.id === id) || chats[0];
   if (current === chat && !opts.force) return;
-  runToken++; skip = true; pending.forEach((f) => f()); busy = false; syncSend();
+  runToken++; skip = true; pending.forEach((f) => f()); busy = false; syncSend(); buddy.working(false);
   current = chat; visited.add(chat.id);
   if (location.hash.slice(1) !== chat.id) window.history.replaceState(null, "", "#" + chat.id);
   $("#topIcon").className = chat.icon;
