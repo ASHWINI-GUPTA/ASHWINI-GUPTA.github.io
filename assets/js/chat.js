@@ -1,5 +1,15 @@
 "use strict";
 
+// phones have no console, so an error before the first message is shown on screen
+function showStartError(msg) {
+  const box = document.getElementById("thread");
+  if (!box || box.querySelector(".msg")) return;
+  box.innerHTML = `<div class="error"><h3>This chat didn't start</h3><p></p><p>Please reload the page.</p></div>`;
+  box.querySelector("p").textContent = msg;
+}
+addEventListener("error", (e) => e.message && showStartError(`${e.message} (line ${e.lineno})`));
+addEventListener("unhandledrejection", (e) => showStartError(String(e.reason && e.reason.message || e.reason)));
+
 /* ------------------------------------------------------------------
  * Site identity: change these values when you make the site your own.
  * (The rest of the personal details live in index.html and content/.)
@@ -132,10 +142,18 @@ function parseReadme(text, id) {
 }
 
 // fetch a text file and refuse anything that is not a real 200, so a hosting 404 page is never shown as content
-async function fetchText(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${res.status} for ${url}`);
-  return res.text();
+// a request that stalls (seen on iPhones) is dropped and tried again, so startup can't hang on it
+async function fetchText(url, wait = 6000) {
+  for (let attempt = 1; ; attempt++) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), wait);
+    try {
+      const res = await fetch(url, { signal: ctl.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.text();
+    } catch (err) {
+      if (attempt === 3) throw new Error(`${url}: ${ctl.signal.aborted ? "timed out" : err.message}`);
+    } finally { clearTimeout(timer); }
+  }
 }
 
 // optional extra side-panel tabs: content/panel/README.md lists them, one markdown file each
@@ -331,7 +349,12 @@ function renderAll() {
 // the token meter counts up while the answer streams, then settles on the full text
 async function playBot(entry, token) {
   entry.shown = ""; syncTokens();
-  try { await playAnswer(entry, token); } finally { delete entry.shown; syncTokens(); }
+  try { await playAnswer(entry, token); }
+  catch (err) {
+    console.error("Answer animation failed", err);
+    if (token === runToken) renderAll(); // show the whole answer and its chips anyway
+  }
+  finally { delete entry.shown; syncTokens(); }
 }
 
 async function playAnswer(entry, token) {
@@ -387,7 +410,8 @@ async function playAnswer(entry, token) {
 function run(fn) {
   const token = ++runToken;
   skip = false; busy = true; syncSend();
-  currentRun = (async () => { try { await fn(token); } finally { if (token === runToken) { busy = false; skip = false; syncSend(); buddy.working(false); } } })();
+  // never leaves currentRun rejected: the next chip tap awaits it
+  currentRun = (async () => { try { await fn(token); } catch (err) { console.error(err); } finally { if (token === runToken) { busy = false; skip = false; syncSend(); buddy.working(false); } } })();
   return currentRun;
 }
 
@@ -1157,11 +1181,12 @@ const lb = (() => {
 /* ------------------------------ boot ------------------------------ */
 
 (async function boot() {
+  thread.innerHTML = `<div class="error"><p>Loading…</p></div>`;
   try {
     await loadContent();
   } catch (err) {
     console.error(err);
-    thread.innerHTML = `<div class="error"><h3>Couldn't load the README files</h3><p>This page reads <code>content/*/README.md</code> with <code>fetch</code>. Two usual causes: you opened <code>index.html</code> directly (serve the folder instead, e.g. <code>python -m http.server</code>), or the site is on GitHub Pages without a <code>.nojekyll</code> file, which makes Jekyll rename the markdown files.</p></div>`;
+    thread.innerHTML = `<div class="error"><h3>Couldn't load the README files</h3><p>This page reads <code>content/*/README.md</code> with <code>fetch</code>. Two usual causes: you opened <code>index.html</code> directly (serve the folder instead, e.g. <code>python -m http.server</code>), or the site is on GitHub Pages without a <code>.nojekyll</code> file, which makes Jekyll rename the markdown files.</p><p><code>${esc(err.message)}</code></p></div>`;
     return;
   }
   setSidebar(document.documentElement.dataset.sb === "collapsed");
