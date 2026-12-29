@@ -124,7 +124,7 @@ Top to bottom (search for the banner comments):
 | README parsing | `parseSection()`, `parseReadme()`, `loadContent()` (also loads the panel tabs) |
 | character | `buddy`: the animated avatar (`assets/character-animations/web/*.mp4`) in every `.buddy-slot`: `working-thinking` while answering (`buddy.working(true)`), `idle` otherwise. `claim()` keeps only the newest answer's avatar animated. Off under reduced motion and data saver |
 | animation | `sleep()`/`skipNow()`, `playBot()` (thinking steps then streamed text), `renderStatic()`, `renderAll()` |
-| actions | `answer()`, `follow()`, `startIntro()`: conversation flow. History lives in `history[chatId]` |
+| actions | `answer()`, `follow()`, `startIntro()`: conversation flow. The chat log lives in `chatLog[chatId]` (never name a top-level variable `history` or anything else on `window`) |
 | free text | `bestMatch()`, `freeText()` |
 | side panel | `renderPanel()`, `sectionRange()`, `panelFocus()`: README tab highlighting the active section |
 | tokens | `chatTokens()`, `syncTokens()`: the footer meter, a playful estimate (about 4 characters per token, a made-up 8k window) |

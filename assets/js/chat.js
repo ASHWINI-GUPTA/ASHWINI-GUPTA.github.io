@@ -27,7 +27,7 @@ const app = $("#app"), thread = $("#thread"), scroller = $("#scroller");
 const input = $("#input"), sendBtn = $("#send"), chatListEl = $("#chatList");
 
 const chats = [];           // [{id,title,icon,nodes:{id:{...}}}]
-const history = {};         // chatId -> [entries]
+const chatLog = {};         // chatId -> [entries] (not "history": that would hide window.history, which broke Chrome on iOS)
 const visited = new Set();
 let current = null;         // active chat object
 let busy = false;
@@ -178,7 +178,7 @@ async function loadContent() {
   results.forEach((r, i) => (r.status === "fulfilled" ? files.push(r.value) : console.warn(`Skipping chat "${ids[i]}":`, r.reason.message)));
   if (!files.length) throw new Error("No chats could be loaded from content/");
   chats.push(...files);
-  files.forEach((c) => (history[c.id] = []));
+  files.forEach((c) => (chatLog[c.id] = []));
   panelTabs.push(...(await panel));
 }
 
@@ -191,7 +191,7 @@ const fmtTok = (n) => (n < 1000 ? String(n) : (n / 1000).toFixed(1) + "k");
 
 function chatTokens(chat) {
   let inp = 0, out = 0;
-  history[chat.id].forEach((e) => {
+  chatLog[chat.id].forEach((e) => {
     if (e.role === "user") inp += est(e.text);
     else out += est(e.shown ?? e.md) + (e.secs != null && e.thinking ? est(e.thinking.join(" ")) : 0);
   });
@@ -223,6 +223,7 @@ const buddy = (() => {
   let mood = "idle";
 
   function play(v) {
+    if (!v.parentElement) return;   // removed before its frame came up
     if (v.getAttribute("src") !== src(mood)) v.setAttribute("src", src(mood));
     if (v.parentElement.getClientRects().length) v.play().catch(() => {});
     else v.pause();   // a slot hidden by the layout (top bar on desktop, answer avatar on phones)
@@ -336,7 +337,7 @@ function renderStatic(entry) {
 
 function renderAll() {
   thread.innerHTML = "";
-  const h = history[current.id];
+  const h = chatLog[current.id];
   h.forEach((e, i) => {
     const el = renderStatic(e);
     thread.append(el);
@@ -421,7 +422,7 @@ function entryFor(chat, node) {
   return { role: "bot", chat: chat.id, node: node.id, md: node.md, follow: node.follow.map((f) => ({ ...f })), thinking: node.thinking || [`Reading content/${chat.id}/README.md`, "Composing answer"], secs: null };
 }
 
-function push(chat, e) { history[chat.id].push(e); syncRestart(); syncTokens(); }
+function push(chat, e) { chatLog[chat.id].push(e); syncRestart(); syncTokens(); }
 
 async function answer(chat, nodeId, userText) {
   if (chat !== current) selectChat(chat.id, { quiet: true });
@@ -474,7 +475,7 @@ async function freeText(text) {
   const hit = bestMatch(text);
   if (hit) return answer(hit.c, hit.n.id, text);
   const chat = current;
-  const h = history[chat.id];
+  const h = chatLog[chat.id];
   const last = [...h].reverse().find((e) => e.role === "bot");
   const sugg = (last && last.follow.length ? last.follow : chat.nodes.start.follow).map((f) => ({ ...f }));
   dropChips();
@@ -724,7 +725,7 @@ async function command(text) {
       return answer(pick.c, pick.n.id, text);
     }
     case "copy": {
-      const lines = history[current.id].map((e) => (e.role === "user" ? "You: " : `${SITE.first}: `) + (e.text || e.md));
+      const lines = chatLog[current.id].map((e) => (e.role === "user" ? "You: " : `${SITE.first}: `) + (e.text || e.md));
       let ok = true;
       try { await navigator.clipboard.writeText(lines.join("\n\n")); } catch { ok = false; }
       return say(text, ok ? `Copied this conversation (${lines.length} messages) to your clipboard.` : "Couldn't access the clipboard in this browser.");
@@ -841,7 +842,7 @@ function toast(msg, undo) {
 }
 
 // a chat is "fresh" when it holds nothing but the opening message
-const isFresh = () => !current || history[current.id].length <= 1;
+const isFresh = () => !current || chatLog[current.id].length <= 1;
 
 function syncRestart() {
   const b = $("#resetChat");
@@ -853,13 +854,13 @@ function syncRestart() {
 }
 
 function restartChat(all) {
-  const snap = (all ? chats : [current]).map((c) => [c.id, history[c.id]]);
+  const snap = (all ? chats : [current]).map((c) => [c.id, chatLog[c.id]]);
   const b = $("#resetChat");
   b.classList.remove("spin"); void b.offsetWidth; b.classList.add("spin");
-  snap.forEach(([id]) => (history[id] = []));
+  snap.forEach(([id]) => (chatLog[id] = []));
   selectChat(current.id, { force: true });
   toast(all ? "All chats restarted" : `${current.title} chat restarted`, () => {
-    snap.forEach(([id, h]) => (history[id] = h));
+    snap.forEach(([id, h]) => (chatLog[id] = h));
     selectChat(current.id, { force: true });
   });
 }
@@ -893,17 +894,17 @@ function selectChat(id, opts = {}) {
   $("#topFile").textContent = `${chat.id}/README.md`;
   document.title = `${chat.title} · ${SITE.name}`;
   renderSidebar();
-  if (opts.quiet && !history[chat.id].length) {
+  if (opts.quiet && !chatLog[chat.id].length) {
     // jumping straight to a specific question: show the greeting without animation
     const e = entryFor(chat, chat.nodes.start);
     e.thinking = [`Opening content/${chat.id}/README.md`]; e.secs = "0.4";
     push(chat, e);
   }
   renderAll();
-  const lastRead = [...history[chat.id]].reverse().find((e) => e.role === "bot" && e.node);
+  const lastRead = [...chatLog[chat.id]].reverse().find((e) => e.role === "bot" && e.node);
   chat.focus = lastRead ? lastRead.node : null;
   if (app.classList.contains("panel-open")) renderPanel();
-  if (!history[chat.id].length) startIntro(chat);
+  if (!chatLog[chat.id].length) startIntro(chat);
   syncRestart(); syncTokens();
 }
 
